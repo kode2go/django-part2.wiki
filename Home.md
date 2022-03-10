@@ -1,6 +1,8 @@
 Welcome to the Django Part 2
 
-This course will cover a more in-depth look into Django and Software Development
+This course will cover a more in-depth look into Django and Software Development. We will be creating a shop where we have customers, products and orders. The full code for the various sections can be found here: https://github.com/kode2go/django-part2
+
+But let us first discuss some import aspects about Django and software development.
 
 # What is Django
 
