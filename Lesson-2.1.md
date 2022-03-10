@@ -14,7 +14,7 @@ This opens a command prompt in a virtual environment which is always recommended
 
 Check that Django is installed by inputting the following `pip install django`, if it is already installed it will state that.
 
-Now let us create our new Django project with:
+Now go to the directory using 'cd DIRECTORY_NAME' where you want to save your project for example `(base) C:\Users\IEUser\Documents>` and then create our new Django project with by typing the following in the console:
 
 `django-admin startproject myshop`
 
