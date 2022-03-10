@@ -1,53 +1,64 @@
+# Introduction
+
+An object-relational mapper (ORM) makes it easy for developers to be productive by reducing the need for extensive knowledge of relational databases. ORMs can remove details from database access and replace a query with a chain of a method call, simplifying the process of working with strings of code. 
+
+Gaining an understanding of the ORM in the Django QuerySet can strengthen your skills and help you be a better developer. Django ORM is a powerful abstraction that lets you store and retrieve data from the database without writing sql queries yourself.
+
+In today’s tutorial, we will create a basic example of an app with an ORM. The app will consist of models and your Django shell, and we will use it to perform queries in the QuerySet. Following along with this tutorial can help you understand the material and prepare you for a San Francisco data class or elsewhere.
+
+# Using The Shell
+
+If you have experience using the Python shell, you should be able to easily use the Django shell. Keep in mind that the Django shell loads your project’s specific parameters and settings that only work in the framework, which allows you to work with your project instead of around it. It also allows you to work with the settings module inside your project.
+
 # Shell Model Query
 
-Query sets to the database:
+A django queryset is like its name says, basically a collection of (sql) queries .Queryset is a list of objects of a given model and the queryset allow us to read the data from the database,filter it and order it.
 
-https://docs.djangoproject.com/en/3.1/ref/models/querysets/
+First let us enter the Django shell by stopping the server and typing the following in the console:
 
-`variable = ModelName.ModelObjAtt.Method`
+`python manage.py shell`
 
-`queryset = Customer.objects.all() -> .get() .filter() .exclude()`
+![image](https://user-images.githubusercontent.com/29664888/157672611-6c6db6fe-4637-434a-bda7-91e5d59e98bd.png)
 
-1. go to the command line and run `python manage.py shell`
-
-Need an import:
+Next we need to import the models we want to work with:
 
 ```python
 from accounts.models import *
 ```
 
+Next, let us investigate what data we have stored already by looking at the customer class. First let us define it:
+
 `customers = Customer.objects.all()`
 
-- returns a dictionary of objects
+And let us view all the contents in the class by typing out `customers` in the console:
 
-- show all methods for this model:
+![image](https://user-images.githubusercontent.com/29664888/157673913-e82597cb-5c18-4635-9ad4-a06dfbccbb84.png)
 
+And you should see all 3 of the customers that we added as a Queryset variable type similar to a dictionary data type.
+
+So what can we do with this data, well let us have a look at the methods we can access by doing the following:
+
+`print(dir(customers))`
+
+![image](https://user-images.githubusercontent.com/29664888/157674514-aeca81e1-e785-490a-ac86-c0f3b3558b53.png)
+
+So you can see we have a lot of options. We can access, updated, and delete the fields `name`, `email`, `phone`, and `date_created`. We can also `delete` objects or `save` ones if we create a new one or update one. We can go one further have a 
+look at more features with:
+
+`print(dir(Customer.objects))`
+
+![image](https://user-images.githubusercontent.com/29664888/157676774-add7c8e3-54b1-4942-a045-5cb38eeeabda.png)
+
+We have more options now like get the `first`, `last` object or `order_by` ascending or descending and also a `filter` option.
+
+To analyze the how the `Customer` class was created you can do the following:
 ```
->>> dir(Customer)
-['DoesNotExist', 'MultipleObjectsReturned', '__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__setstate__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_check_column_name_clashes', '_check_constraints', '_check_default_pk', '_check_field_name_clashes', '_check_fields', '_check_id_field', '_check_index_together', '_check_indexes', '_check_local_fields', '_check_long_column_names', '_check_m2m_through_same_relationship', '_check_managers', '_check_model', '_check_model_name_db_lookup_clashes', '_check_ordering', '_check_property_name_related_field_accessor_clashes', '_check_single_primary_key', '_check_swappable', '_check_unique_together', '_do_insert', '_do_update', '_get_FIELD_display', '_get_expr_references', '_get_next_or_previous_by_FIELD', '_get_next_or_previous_in_order', '_get_pk_val', '_get_unique_checks', '_meta', '_perform_date_checks', '_perform_unique_checks', '_prepare_related_fields_for_save', '_save_parents', '_save_table', '_set_pk_val', 'check', 'clean', 'clean_fields', 'date_created', 'date_error_message', 'delete', 'email', 'from_db', 'full_clean', 'get_deferred_fields', 'id', 'name', 'objects', 'order_set', 'phone', 'pk', 'prepare_database_save', 'refresh_from_db', 'save', 'save_base', 'serializable_value', 'unique_error_message', 'validate_unique']
->>>
-```
-- note the child `order_set`, and the fields: `name, email, phone, date_created`
-
-- See in further depth the objects method, see `all, first, :
-
-```
->>> dir(Customer.objects)
-['__class__', '__class_getitem__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__slotnames__', '__str__', '__subclasshook__', '__weakref__', '_constructor_args', '_db', '_get_queryset_methods', '_hints', '_insert', '_queryset_class', '_set_creation_counter', '_update', 'aggregate', 'alias', 'all', 'annotate', 'auto_created', 'bulk_create', 'bulk_update', 'check', 'complex_filter', 'contribute_to_class', 'count', 'create', 'creation_counter', 'dates', 'datetimes', 'db', 'db_manager', 'deconstruct', 'defer', 'difference', 'distinct', 'earliest', 'exclude', 'exists', 'explain', 'extra', 'filter', 'first', 'from_queryset', 'get', 'get_or_create', 'get_queryset', 'in_bulk', 'intersection', 'iterator', 'last', 'latest', 'model', 'name', 'none', 'only', 'order_by', 'prefetch_related', 'raw', 'reverse', 'select_for_update', 'select_related', 'union', 'update', 'update_or_create', 'use_in_migrations', 'using', 'values', 'values_list']
->>>
-
 >>> Customer.objects.__dict__
 {'_constructor_args': ((), {}), 'creation_counter': 12, 'model': <class 'accounts.models.Customer'>, 'name': 'objects', '_db': None, '_hints': {}, 'auto_created': True}
 >>>
 ```
 
-- Analyze the dict:
-
-```
->>> Customer.__dict__
-mappingproxy({'__module__': 'accounts.models', '__str__': <function Customer.__str__ at 0x0000025B307C7EA0>, '__doc__': 'Customer(id, name, phone, email, date_created)', '_meta': <Options for Customer>, 'DoesNotExist': <class 'accounts.models.Customer.DoesNotExist'>, 'MultipleObjectsReturned': <class 'accounts.models.Customer.MultipleObjectsReturned'>, 'name': <django.db.models.query_utils.DeferredAttribute object at 0x0000025B307D1C18>, 'phone': <django.db.models.query_utils.DeferredAttribute object at 0x0000025B307D1C50>, 'email': <django.db.models.query_utils.DeferredAttribute object at 0x0000025B307D1C88>, 'date_created': <django.db.models.query_utils.DeferredAttribute object at 0x0000025B307D1CC0>, 'id': <django.db.models.query_utils.DeferredAttribute object at 0x0000025B307D1DD8>, 'objects': <django.db.models.manager.ManagerDescriptor object at 0x0000025B307D1E48>, 'order_set': <django.db.models.fields.related_descriptors.ReverseManyToOneDescriptor object at 0x0000025B307E8400>})
->>>
-```
+Let us start trying some of these out:
 
 2. Now to show the first customer.
 
@@ -192,4 +203,14 @@ Note below, the unique tag that was created was only sport - see its case and le
 <QuerySet [<Product: Ball>]>
 >>>
 ```
+
+A very useful reference on the Django website for all query sets:
+
+https://docs.djangoproject.com/en/3.1/ref/models/querysets/
+
+Summary of query sets to the database:
+
+`variable = ModelName.ModelObjAtt.Method`
+
+`queryset = Customer.objects.all() -> .get() .filter() .exclude()`
 
