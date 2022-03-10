@@ -60,25 +60,26 @@ To analyze the how the `Customer` class was created you can do the following:
 
 Let us start trying some of these out:
 
-2. Now to show the first customer.
+Now to show the first customer.
 
 `print(customers.first())`
 
-3. To get specifc customer you must use .get method
+To get specific customer with a name you must use `.get` method and then to access their info:
 
-`customer2 = Customer.objects.get(name="Peter Piper")`
-- `print(customer2)`
-- `print(customer2.name)`
-- `print(customer2.email)`
-- `print(customer2.id)`
+`jack_frost = customers.get(name="Jack Frost")`
+`jack_frost.phone`
+`jack_frost.name`
+`jack_frost.email`
+`jack_frost.date_created`
 
-4. Now the issues comes if there are multiple peter pipers in the DB, this only returns one return at a time.
+![image](https://user-images.githubusercontent.com/29664888/157684162-0f1234e2-29c9-42ec-9710-ea870477889b.png)
 
-so you an use :
 
-`customer2 = Customer.objects.get(id=2)`
+Now the issues comes if there are customers with the same name you can distinguish them in various ways, one way would be to use the `jack_frost.id` field as those are unique.
 
-5. Now query only peters orders, we can use filters, or query downards...using a "related query set".
+Now how do we query only "Jack Frosts" orders? We can use filters, or query downwards using a "related query set".
+
+Let us first understand the structure, let us say we have something called a parent class called `Customer` and then we have a child class called `Orders` that inherits from the `Customer` class:
 
 ```
 Parent:
@@ -87,10 +88,7 @@ Customer(name, phone, email, date_created)
 Child:
 Order(customer(),product, date_created, status)
 ```
-5.1 Top Down
-RELATED SET EXAMPLE
-
-
+This is known as a top down approach or related set example:
 
 ```python
 class ParentModel(models.Model):
@@ -102,107 +100,69 @@ class ChildModel(models.Model):
 	parent = models.ForeignKey(ParentModel)
 
 	name = models.CharField(max_length=200, null=True)
-
 ```
 
 `parent = ParentModel.objects.first()`
 
 #Returns all child models related to parent
 
-# !!! note that with ChildModel we made all lower case and then _set afterwards to get them
+# note that with ChildModel we made all lower case and then _set afterwards to get them
 
-`parent.childmodel_set.all()`
+`parent_child_info = parent.childmodel_set.all()`
 
-So the customer/person is the Parent, and the order is the child...
+So the customer/person is the Parent, and the order is the child.
 
-`customer2_orders = customer2.order_set.all()`
+So let us know try to get the orders for the first customer, and their first order and its product:
 
-```
->>> customer2_orders = customer2.order_set.all()
->>> customer2_orders
-<QuerySet [<Order: Order object (1)>, <Order: Order object (2)>]>
->>> customer2_orders.first()
-<Order: Order object (1)>
->>> customer2_orders.first().product
-<Product: Chicken>
->>>
-```
-Parent:
-Customer(name, phone, email, date_created)
+`customer_first = customers.first()`
 
-Child:
-Order(customer(),product, date_created, status) 
+`customer_first_orders = customer_first.order_set.all()`
 
-5.2: Bottom Up (Child to Parent)
+`customer_first_orders.first().product`
 
-`order = Order.objects.first()`
+![image](https://user-images.githubusercontent.com/29664888/157687974-2aae6d56-0c76-4fa5-8c68-dff23ac935b3.png)
 
-`print(order.customer.name)`
+We can also access it from the bottom up approach, as in from the child itself.
 
-Peter Piper
+Let us first get all the orders:
 
-```
->>> orders = Order.objects.first()
->>> orders.product
-<Product: Chicken>
->>> orders.name
-Traceback (most recent call last):
-  File "<console>", line 1, in <module>
-AttributeError: 'Order' object has no attribute 'name'
->>> orders.customer.name
-'Peter Piper'
->>>
+`orders_first = Order.objects.first()`
 
-```
+`orders_first.customer.name`
 
-6. Now lets do a filter:
+![image](https://user-images.githubusercontent.com/29664888/157688508-95fc0e2d-8058-486a-a365-9af44711250a.png)
 
-#(8)***Returns products from products table with value of "Out Door" in category attribute
+Now lets do a filter, for example we only want products in the category of `Outdoor`:
 
-`products = Product.objects.filter(category="Outdoor")`
+`products_outdoor = Product.objects.filter(category="Outdoor")`
 
-Try, just shows all products...like .all
+`products_outdoor`
 
-`products = Product.objects.filter()`
+![image](https://user-images.githubusercontent.com/29664888/157688793-a351c862-ed59-4581-a1ee-324c9cfad1b2.png)
 
-`print(products)`
+You can also chain the filter like:
 
-Can chain the filter like:
+`products_outdoor_jack__frost = Product.objects.filter(category="Outdoor", name="Jack Frost")`
 
-`products = Product.objects.filter(category="Outdoor", name="John Doe")`
+![image](https://user-images.githubusercontent.com/29664888/157689308-9c65a011-4d99-4bbd-9647-aedaab0f1796.png)
 
-??? not sure how you can use john doe ???
+We can also sort products:
 
-```
->>> products = Product.objects.filter(category="Indoor",name="Chicken")
->>> products
-<QuerySet [<Product: Chicken>]>
->>>
-```
-
-7. Now sort data - products
-
-`leastToGreatest = Product.objects.all().order_by('id') `
+`leastToGreatest = Product.objects.all().order_by('id') 
 
 and reverse:
 
-`greatestToLeast = Product.objects.all().order_by('-id') `
+`gtToSm= Product.objects.all().order_by('-id') `
 
-8. Now the many to many
+![image](https://user-images.githubusercontent.com/29664888/157689966-53f04340-50ba-41bb-84de-fdf9a19831e3.png)
 
-`products = Product.objects.filter(tags__name="Sports")`
+Lastly we can filter tags, using a many-to-many relation (note the __ between tag and name_:
 
-Note below, the unique tag that was created was only sport - see its case and letter sensitive
-```
->>> products = Product.objects.filter(tags__name="Sports")
->>> products = Product.objects.filter(tags__name="sports")
->>> products
-<QuerySet []>
->>> products = Product.objects.filter(tags__name="sport")
->>> products
-<QuerySet [<Product: Ball>]>
->>>
-```
+`product_tag__kitchen = Product.objects.filter(tags__name="Kitchen")`
+
+`product_tag__kitchen`
+
+![image](https://user-images.githubusercontent.com/29664888/157690804-3523f7fe-abc2-4c7d-a27f-29ec4afa7d34.png)
 
 A very useful reference on the Django website for all query sets:
 
