@@ -66,24 +66,33 @@ Now go to your browser and enter the following IP address `http://127.0.0.1:8000
 ![image](https://user-images.githubusercontent.com/29664888/157597936-b98ba792-cb7a-4be9-87b3-222bbb2acba6.png)
 
 Now there are various ways to stop the server when you are in a console, on windows command line use `Ctrl + Break` ( you may need to use your function key to get break as well). 
+
 ![image](https://user-images.githubusercontent.com/29664888/157599186-6f687661-1b03-4f3f-80a5-49fa829a6178.png)
 
 Linux and MacOS will use the default `Ctrl + C` stop your server by pressing `Ctrl+c`
 
 ![image](https://user-images.githubusercontent.com/29664888/157598085-d10b85f1-26e5-41c9-866b-f28acb1ba3a1.png)
 
+Stop the server:
 
+![image](https://user-images.githubusercontent.com/29664888/157599548-09bd79de-be8a-47fa-81a8-0cac0dd0e33e.png)
 
-
-Create a superuser/admin by first setting up the default sqlite database by entering the following in your command prompt:
+Now let us setup our default sqlite database by entering the following in your command prompt:
 
 `python manage.py migrate`
 
-Once you do this a new file called `db.sqlite3` should be added. This file is your default database, note you do not need to do `makemigrations` yet.
+![image](https://user-images.githubusercontent.com/29664888/157599716-633dc851-25bb-451f-b56a-a4c7a0898a2e.png)
 
-And then create the supersuer/admin by entering the following:
+You will notice the text in read stating you have `unapplied migrations` should have disappeared. 
+
+Once you do this a new file called `db.sqlite3` should be added. This file is your default database, if you are familiar with Django you do not need to do `makemigrations` yet.
+
+Next, create the supersuer/admin by entering the following command and input the requirements:
 
 `python manage.py createsuperuser`
+
+![image](https://user-images.githubusercontent.com/29664888/157599991-54775abf-cbe9-4d11-9664-eae0bf72465b.png)
+
 
 ***
 
