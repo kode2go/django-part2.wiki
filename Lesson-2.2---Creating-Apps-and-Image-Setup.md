@@ -219,7 +219,14 @@ MEDIA_URL = '/images/'
 
 ![image](https://user-images.githubusercontent.com/29664888/157606561-f82b780a-867c-4f83-a9c3-220e06a6c258.png)
 
+You will notice that anytime you make a change to python files Django, notices it and restarts the server so you don't have to:
 
+![image](https://user-images.githubusercontent.com/29664888/157606764-a416be4d-5d74-4add-a109-090a3610c244.png)
 
+Now go back to you browser, refresh it and you should see the following:
+
+![image](https://user-images.githubusercontent.com/29664888/157606898-50aad01c-781f-4bd1-bf5b-bc5f2c26bfa5.png)
 
 ***
+
+Well done! On to the next lesson.
