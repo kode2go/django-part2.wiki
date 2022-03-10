@@ -18,7 +18,20 @@ Now go to the directory using `cd DIRECTORY_NAME` where you want to save your pr
 
 `django-admin startproject myshop`
 
-This will create the following folder structure:
+So you should have done this so far:
+
+![image](https://user-images.githubusercontent.com/29664888/157597297-a382342a-9bc1-4d5a-b0c8-a2af05b18dd7.png)
+
+Now go to that folder and view the contents of the folder:
+
+![image](https://user-images.githubusercontent.com/29664888/157597360-91dc9751-cd0d-4915-a0f9-d90d69205185.png)
+
+Then `cd` into `myshop` again to see:
+
+![image](https://user-images.githubusercontent.com/29664888/157597532-24d676ad-68fd-4b7e-a366-d50ab5d0333e.png)
+
+
+The full folder structure is
 
 ```python
 .../myshop/
@@ -37,13 +50,30 @@ This will create the following folder structure:
 
 We are only going to be using the `urls.py` and `settings.py` files for now to get started!
 
-Start the django server now by entering the following in your PS:
+Now go back to the parent directory `myshop` as we want to use the `manage.py` file that runs the server:
+
+![image](https://user-images.githubusercontent.com/29664888/157597711-8b300d9d-cecd-4ec5-bd8a-a53c656b20e3.png)
+
+Start the Django server now by entering the following in your PS:
 
 `python manage.py runserver`
 
+![image](https://user-images.githubusercontent.com/29664888/157597801-005cf10b-d9dd-4ab7-8a33-76a5d31f5d12.png)
+
+
 Now go to your browser and enter the following IP address `http://127.0.0.1:8000/` or `localhost:8000/` and you should see the following:
 
-![image](https://user-images.githubusercontent.com/63326895/111280779-e30b5180-8644-11eb-8e85-02bdefce0735.png)
+![image](https://user-images.githubusercontent.com/29664888/157597936-b98ba792-cb7a-4be9-87b3-222bbb2acba6.png)
+
+Now there are various ways to stop the server when you are in a console, on windows command line use `Ctrl + Break` ( you may need to use your function key to get break as well). 
+![image](https://user-images.githubusercontent.com/29664888/157599186-6f687661-1b03-4f3f-80a5-49fa829a6178.png)
+
+Linux and MacOS will use the default `Ctrl + C` stop your server by pressing `Ctrl+c`
+
+![image](https://user-images.githubusercontent.com/29664888/157598085-d10b85f1-26e5-41c9-866b-f28acb1ba3a1.png)
+
+
+
 
 Create a superuser/admin by first setting up the default sqlite database by entering the following in your command prompt:
 
