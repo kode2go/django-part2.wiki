@@ -96,4 +96,4 @@ Next, create the supersuer/admin by entering the following command and input the
 
 ***
 
-That is all for this lesson you Django environment is now setup. On to the next lesson.
+That is all for this lesson you Django environment is now setup. On to the next lesson [Lesson 2.2](https://github.com/kode2go/django-part2/wiki/Lesson-2.2---Creating-Apps-and-Image-Setup)
