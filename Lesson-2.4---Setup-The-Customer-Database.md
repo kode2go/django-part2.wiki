@@ -2,7 +2,7 @@
 
 So this the next part to the Django framework, namely the models part which is the link between the website and the database.
 
-1. Go to `accounts/models.py` and update the file with the following two Classes and one extra import:
+Go to `accounts/models.py` and update the file with the following two Classes and one extra import:
 
 ```python
 
@@ -27,7 +27,7 @@ class CustomerAdmin(admin.ModelAdmin):
 ![image](https://user-images.githubusercontent.com/29664888/157625060-52f31a81-bae5-4931-b904-9c8f48e78031.png)
 
 
-2. Now go to `accounts/admin.py` and update the file with:
+Now go to `accounts/admin.py` and update the file with:
 
 ```python
 from .models import *
@@ -38,7 +38,7 @@ admin.site.register(Customer, CustomerAdmin)
 ![image](https://user-images.githubusercontent.com/29664888/157625184-5084eb73-9005-4912-82e4-3096d3e7e2d7.png)
 
 
-3. Now stop your server and do:
+Now stop your server and do:
 
 `python manage.py makemigrations`
 
@@ -99,7 +99,7 @@ class Order(models.Model):
 ![image](https://user-images.githubusercontent.com/29664888/157629182-7476201c-805e-4fc4-83a4-1b4785ffb6fc.png)
 
 
-5. Now go to `accounts/admin.py` and update the file with:
+Now go to `accounts/admin.py` and update the file with:
 
 ```python
 admin.site.register(Product)
@@ -109,7 +109,7 @@ admin.site.register(Order)
 ![image](https://user-images.githubusercontent.com/29664888/157629267-7760de2d-a92b-43cb-b8ca-449761f80b00.png)
 
 
-6. Now run:
+Now run:
 
 `python manage.py makemigrations`
 
@@ -137,9 +137,9 @@ Adding a new product:
 
 Now we are going to add a tag class and link products with customers and order. This is related to 1-1 and many-many relationships.
 
-1. Setup the `Tag` class. 
+Setup the `Tag` class. 
 
-1.1: Below the `Customer` class add
+Below the `Customer` class add
 
 ```python
 
@@ -153,13 +153,13 @@ class Tag(models.Model):
 ![image](https://user-images.githubusercontent.com/29664888/157629997-98a4b656-38f1-4aa1-93d1-849abd970722.png)
 
 
-1.2: In accounts/admin.py add :
+In accounts/admin.py add :
 
 `admin.site.register(Tag)`
 
 ![image](https://user-images.githubusercontent.com/29664888/157630015-9ad76ea1-39e7-4bf7-8161-29838c24a9c4.png)
 
-1.3: In the `Products` class add this under `date_created` field:
+In the `Products` class add this under `date_created` field:
 
 `tags = models.ManyToManyField(Tag)`
 
@@ -172,7 +172,7 @@ and select `Fix indention` to resolve:
 ![image](https://user-images.githubusercontent.com/29664888/157632957-95af171f-340c-4496-a03d-a36766a8d8e5.png)
 
 
-2. In the `Order` class add these two lines to the top of the class:
+In the `Order` class add these two lines to the top of the class:
 
 ```python
 customer = models.ForeignKey(Customer, null=True, on_delete=models.SET_NULL)
@@ -181,12 +181,12 @@ product = models.ForeignKey(Product, null=True, on_delete=models.SET_NULL)
 
 ![image](https://user-images.githubusercontent.com/29664888/157633182-f17543f4-a4cf-4f4d-9ed6-90c8a204da45.png)
 
-3. Stop the server, run `makemigrations` and `migrate`
+Stop the server, run `makemigrations` and `migrate`
 
 ![image](https://user-images.githubusercontent.com/29664888/157633531-2b7d2e1c-e65f-48c9-9903-fac0f4418693.png)
 
 
-4. Run the server again and to the admin page and add the following:
+Run the server again and to the admin page and add the following:
 
 ![image](https://user-images.githubusercontent.com/29664888/157633938-e53be888-f892-44ae-800b-5c3fea603401.png)
 
