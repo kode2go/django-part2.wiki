@@ -183,4 +183,14 @@ sudo ufw allow 'Nginx Full'
 
 ```
 
+## Deployment Tips
+
+https://django.readthedocs.io/en/stable/howto/deployment/checklist.html
+
+https://www.webforefront.com/django/configuredjangosettings.html
+
+https://www.tek-tools.com/cloud/best-practices-and-tips-for-django-logging
+
+
+
 Ref: https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-16-04
