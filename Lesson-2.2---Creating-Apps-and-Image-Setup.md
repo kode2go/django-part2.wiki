@@ -229,4 +229,4 @@ Now go back to you browser, refresh it and you should see the following:
 
 ***
 
-Well done! On to the next lesson.
+Well done! On to the next lesson [lesson 2.3](https://github.com/kode2go/django-part2/wiki/Lesson-2.3---Building-MyShop-Site)
