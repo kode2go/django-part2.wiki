@@ -16,15 +16,15 @@ Check that Django is installed by inputting the following `pip install django`, 
 
 Now let us create our new Django project with:
 
-`django-admin startproject projname`
+`django-admin startproject myshop`
 
 This will create the following folder structure:
 
 ```python
-.../projname/
+.../myshop/
 - manage.py
 
-- projname/
+- myshop/
 
   - wsgi.py
 
