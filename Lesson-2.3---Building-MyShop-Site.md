@@ -4,7 +4,7 @@ The previous lesson was aimed at getting you properly setup. You should follow t
 
 Now we will start the first of many projects which is a basic customer relations website.
 
-1. Following on from the previous lesson, update `accounts/views.py` so it only has the following:
+Following on from the previous lesson, update `accounts/views.py` so it only has the following:
 
 ```python
 from django.shortcuts import render
@@ -23,7 +23,7 @@ def customer(request):
 ![image](https://user-images.githubusercontent.com/29664888/157607630-6019437b-9cda-42f1-8334-70abea51d0c3.png)
 
 
-2. Update `accounts/urls.py` so it only looks like this:
+Update `accounts/urls.py` so it only looks like this:
 
 ```python
 from django.urls import path
@@ -37,7 +37,7 @@ urlpatterns = [
 ]
 ```
 
-3. Now we need to create quite a few html files inside the folder `accounts/templates/accounts`: 
+Now we need to create quite a few html files inside the folder `accounts/templates/accounts`: 
 
 We need
 
@@ -52,7 +52,7 @@ We need
 
 Now in each of the files add the following:
 
-3.1 For `main.html`, it must have the following:
+For `main.html`, it must have the following:
 
 ```html
 
@@ -89,7 +89,7 @@ Now in each of the files add the following:
 ![image](https://user-images.githubusercontent.com/29664888/157608650-db1954d9-6ec6-47cf-a503-fc406149460d.png)
 
 
-3.2 `dashboard.html` must have the following:
+`dashboard.html` must have the following:
 
 ```html
 {% extends 'accounts/main.html' %}
@@ -101,7 +101,7 @@ Now in each of the files add the following:
 {% endblock %}
 ```
 
-3.3 `products.html` must have the following:
+`products.html` must have the following:
 
 ```html
 {% extends 'accounts/main.html' %}
@@ -113,7 +113,7 @@ Now in each of the files add the following:
 {% endblock %}
 ```
 
-3.4 `customer.html` must have the following:
+`customer.html` must have the following:
 
 ```html
 {% extends 'accounts/main.html' %}
@@ -125,7 +125,7 @@ Now in each of the files add the following:
 {% endblock %}
 ```
 
-3.5  `navbar.html` that has:
+`navbar.html` that has:
 
 ```html
 <h1> Navbar </h1>
@@ -164,7 +164,7 @@ the base html that is used.
 
 ## Making The Site Look Nice - Adding CSS
 
-4. Now lets add some CSS, firstly let us do the `navbar.html` file first.
+Now lets add some CSS, firstly let us do the `navbar.html` file first.
 Go to: https://getbootstrap.com/docs/4.0/components/navbar/ choose the `Nav` html code and copy it
 and paste it into `navbar.html`. We made some simple changes so the code should be the following in `navbar.html`:
 
@@ -192,7 +192,7 @@ and paste it into `navbar.html`. We made some simple changes so the code should 
 ![image](https://user-images.githubusercontent.com/29664888/157611515-2ea37bfe-86b9-4a33-9f04-e7cd6ba8767a.png)
 
 
-5. Now create a `status.html` file, with the following code: 
+Now create a `status.html` file, with the following code: 
 
 ```html
 
@@ -244,7 +244,7 @@ and paste it into `navbar.html`. We made some simple changes so the code should 
 ![image](https://user-images.githubusercontent.com/29664888/157611620-10986006-619a-4209-a181-20d823d3331d.png)
 
 
-6. Now we are going to build the `dashboard.html` layout, get the the html code, and copy everything and put it inside the `block content tags`:
+Now we are going to build the `dashboard.html` layout, get the the html code, and copy everything and put it inside the `block content tags`:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -298,7 +298,7 @@ and paste it into `navbar.html`. We made some simple changes so the code should 
 ![image](https://user-images.githubusercontent.com/29664888/157611165-e8f5e8f4-ebf6-4597-95c6-639d8eeca41a.png)
 
 
-7. Now add some css to the status columns. Go to `main.html` and add the code under the last `<link rel...>`
+Now add some css to the status columns. Go to `main.html` and add the code under the last `<link rel...>`
 
 ```
 <style>		
@@ -328,7 +328,7 @@ and paste it into `navbar.html`. We made some simple changes so the code should 
 ![image](https://user-images.githubusercontent.com/29664888/157611095-a2c177d6-3ee0-49f1-bf73-b96bce9c434b.png)
 
 
-8. For the `products.html` page, we just adding a table:
+For the `products.html` page, we just adding a table:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -362,7 +362,7 @@ and paste it into `navbar.html`. We made some simple changes so the code should 
 ![image](https://user-images.githubusercontent.com/29664888/157611237-b42123e8-8d61-47da-84ce-766df09d0fed.png)
 
 
-9. Now for the `customers.html` page we add 3 rows, tables, search bar, and another table, the code is the following:
+Now for the `customers.html` page we add 3 rows, tables, search bar, and another table, the code is the following:
 
 ```html
 {%  extends 'accounts/main.html' %}
