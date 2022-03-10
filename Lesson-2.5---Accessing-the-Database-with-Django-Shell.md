@@ -164,6 +164,19 @@ Lastly we can filter tags, using a many-to-many relation (note the __ between ta
 
 ![image](https://user-images.githubusercontent.com/29664888/157690804-3523f7fe-abc2-4c7d-a27f-29ec4afa7d34.png)
 
+Now what if we want to update the phone number of one of the customers, we would do it in the following way:
+
+```
+cust_first.phone
+cust_first = customers.first()
+cust_first = "999-777-111"
+cust_first.save()
+cust_first.phone
+```
+
+![image](https://user-images.githubusercontent.com/29664888/157693318-69a27e57-e0ee-41be-8755-41ee3a7ad7d7.png)
+
+
 A very useful reference on the Django website for all query sets:
 
 https://docs.djangoproject.com/en/3.1/ref/models/querysets/
