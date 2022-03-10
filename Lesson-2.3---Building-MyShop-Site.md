@@ -161,7 +161,10 @@ will be placed in the the `{% block content %}` in the `main.html` page.
 >> Lastly, you will see in the other html pages, except `navbar.html` the line `{% extends 'accounts/main.html' %}` that just means `main.html` is
 the base html that is used.
 
-4. Now lets add some CSS, firstly let us do the `navbar.html` Go to: https://getbootstrap.com/docs/4.0/components/navbar/ choose the `Nav` html code and copy it
+## Making The Site Look Nice - Adding CSS
+
+4. Now lets add some CSS, firstly let us do the `navbar.html` file first.
+Go to: https://getbootstrap.com/docs/4.0/components/navbar/ choose the `Nav` html code and copy it
 and paste it into `navbar.html`:
 
 Then make some changes, remove:
@@ -172,10 +175,14 @@ To change colour scheme from light to dark:
 
 ```html
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+```
+To
+```html
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 ```
 
-and change text to match our pages:
+Your code should look like this that you must add to `navbar.html`:
 
 ```html
 
@@ -198,7 +205,10 @@ and change text to match our pages:
 
 ```
 
-5. Now create a `status.html` file, add an , code from: 
+![image](https://user-images.githubusercontent.com/29664888/157611515-2ea37bfe-86b9-4a33-9f04-e7cd6ba8767a.png)
+
+
+5. Now create a `status.html` file, with the following code: 
 https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/status.html
 
 ```html
@@ -248,7 +258,10 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 
 ```
 
-6. Now we are going to build the `dashboard.html` layout, get the the html code, and for copy everything and put it inside the `block content tags`, here is the link:
+![image](https://user-images.githubusercontent.com/29664888/157611620-10986006-619a-4209-a181-20d823d3331d.png)
+
+
+6. Now we are going to build the `dashboard.html` layout, get the the html code, and copy everything and put it inside the `block content tags`, here is the link:
 https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/dashboard.html
 
 ```html
@@ -300,6 +313,9 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 {% endblock %}
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/157611165-e8f5e8f4-ebf6-4597-95c6-639d8eeca41a.png)
+
+
 7. Now add some css to the status columns, get the css from 
 https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/main.html
 Then go to `main.html` and add the code under the last `<link rel...>`
@@ -329,12 +345,15 @@ Then go to `main.html` and add the code under the last `<link rel...>`
 
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/157611095-a2c177d6-3ee0-49f1-bf73-b96bce9c434b.png)
+
+
 8. For the `products.html` page, we just adding a table:
 From the link:
 https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/products.html
 
 ```html
-	{%  extends 'accounts/main.html' %}
+{%  extends 'accounts/main.html' %}
 
 {% block content %}
 
@@ -361,6 +380,9 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 
 {% endblock content %}
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/157611237-b42123e8-8d61-47da-84ce-766df09d0fed.png)
+
 
 9. Now for the `customers.html` page, from the link:
 https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/customer.html
@@ -440,11 +462,22 @@ We have 3 rows, tables, search bar, and another table
 
 ```
 
-![image](https://user-images.githubusercontent.com/63326895/123933860-0effd800-d993-11eb-8e9e-7d3d60af3497.png)
+![image](https://user-images.githubusercontent.com/29664888/157611304-77991853-9881-4476-9948-cd0bf0e1ba9c.png)
 
-![image](https://user-images.githubusercontent.com/63326895/123934023-2f2f9700-d993-11eb-82bb-d8612e6a45ed.png)
 
-![image](https://user-images.githubusercontent.com/63326895/123934104-4078a380-d993-11eb-8ac1-68e93c143de8.png)
+Main Page:
+
+![image](https://user-images.githubusercontent.com/29664888/157610999-548061e5-f2f9-4a44-9830-bc5e8ee85c09.png)
+
+
+Products:
+![image](https://user-images.githubusercontent.com/29664888/157610890-e610e86f-5240-4cad-8894-a10664104166.png)
+
+
+Customer:
+
+![image](https://user-images.githubusercontent.com/29664888/157610827-cb552de8-954d-4220-8c05-eaac2fb86cee.png)
+
 
 
 That is all fine. Well done - a lot was covered!
