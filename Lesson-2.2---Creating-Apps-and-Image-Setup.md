@@ -74,7 +74,7 @@ urlpatterns = [
 ![image](https://user-images.githubusercontent.com/29664888/157602166-b61bc9e2-04d5-48c9-b2bf-f6c321801db8.png)
 
 
-9. Now go to myshop/urls.py and update code so it looks like:
+9. Now go to `myshop/urls.py` and update code so it looks like:
 
 - we added include as an import
 - we added a new path to the accounts app
@@ -145,12 +145,19 @@ Under accounts, create a folder called templates, then under that create a folde
 
 ![image](https://user-images.githubusercontent.com/29664888/157603253-4424ff4b-3621-4385-bb96-855d7964db6b.png)
 
-Now restart the server and run your server at localhost:8000/accounts to check if you see the heading `Index Heading`. If so you are all ready to go!
+Now restart (stop and start) the server and run your server at localhost:8000/accounts to check if you see the heading `Index Heading`. If so you are all ready to go!
 
-12. Now create a folder called /static/images/ so your folder structure looks like:
+![image](https://user-images.githubusercontent.com/29664888/157603819-a670746a-d765-4a9e-894a-74c51d35871e.png)
+
+Note, when you are adding new files and code python code it is best to start and stop the server. Usually, simply html changes you can just refresh the webpage without restarting the server. 
+
+12. Now create a folder called /static/images/, you will need to do this in the windows explorer option in Spyder by clicking on the `Open File` icon:
+
+![image](https://user-images.githubusercontent.com/29664888/157604532-0ac62a7b-f1f7-446b-b843-74a1ecfab735.png)
+ so your folder structure looks like:
 
 ```python
-.../projname/
+.../myshop/
 - manage.py
 
 - db.sqlite3
@@ -167,6 +174,9 @@ Now restart the server and run your server at localhost:8000/accounts to check i
 
   - asgi.py
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/157604777-48619af7-22de-4788-aa90-ee8c70a757f0.png)
+
 
 13. Add `<img src="/static/images/map.jpg" style="width:100%"> ` in your `html`:
 
@@ -185,6 +195,10 @@ Now restart the server and run your server at localhost:8000/accounts to check i
 </body>
 </html>
 ```
+
+Download this image below by right-clicking and saving it as map.jpg and put it inside the folder `/static/images`:
+
+![image](https://user-images.githubusercontent.com/29664888/157604946-f3feb9b2-a6f8-4bc7-b6ee-490a929168a4.png)
 
 14. At the top of your `settings.py` add the following:
 
