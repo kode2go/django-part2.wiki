@@ -6,7 +6,7 @@ If you were able to get through lesson 1 then you have a good idea about how to 
 Apps are like sub projects of you main project. It is THE way to develop Django websites effectively. We will also look at something called the `Double folder` structure.
 
 ## Let's get started!
-1. In your main project file where `manage.py` is located let us create an app called `accounts`:
+In your main project file where `manage.py` is located let us create an app called `accounts`:
 
 `python manage.py startapp accounts`
 
@@ -42,7 +42,7 @@ So now, let us tell the Django project `myshop` about new app in the `settings.p
 ![image](https://user-images.githubusercontent.com/29664888/157601780-8ae7cf44-3910-4289-abdb-884d5b31f9f8.png)
 
 
-7. Now go to `accounts/views.py` file and add the following:
+Now go to `accounts/views.py` file and add the following:
 
 ```python
 from django.http import HttpResponse
@@ -55,7 +55,7 @@ def index(request):
 ![image](https://user-images.githubusercontent.com/29664888/157601969-a8c87ea9-a3a2-4018-babb-710eaa2e81e1.png)
 
 
-8. Next, create a file called accounts/urls.py 
+Next, create a file called accounts/urls.py 
 
 ![image](https://user-images.githubusercontent.com/29664888/157602047-7b5c044b-5cf8-4b1e-bb51-2ee52ed51356.png)
 
@@ -74,7 +74,7 @@ urlpatterns = [
 ![image](https://user-images.githubusercontent.com/29664888/157602166-b61bc9e2-04d5-48c9-b2bf-f6c321801db8.png)
 
 
-9. Now go to `myshop/urls.py` and update code so it looks like:
+Now go to `myshop/urls.py` and update code so it looks like:
 
 - we added include as an import
 - we added a new path to the accounts app
@@ -99,7 +99,7 @@ Now run your server at localhost:8000/accounts to check if you setup everything 
 ![image](https://user-images.githubusercontent.com/29664888/157602637-875bbf74-8b05-47ce-bcce-ede2fdae922d.png)
 
 
-10. If you see "Hello, world. You're at the accounts app." then you have set things up correctly and we
+If you see "Hello, world. You're at the accounts app." then you have set things up correctly and we
 can go to the last few steps. The next step is to update `accounts/views.py` to generate a proper html like this:
 
 ```python
@@ -116,7 +116,7 @@ def index(request):
 ![image](https://user-images.githubusercontent.com/29664888/157602895-8b29c38f-525a-4b88-a3da-9cb84dc735bd.png)
 
 
-11. Now we need to create the location of the html, this is where the `double folder` structure comes in.
+Now we need to create the location of the html, this is where the `double folder` structure comes in.
 Under accounts, create a folder called templates, then under that create a folder called accounts
 ![image](https://user-images.githubusercontent.com/29664888/157603002-454299a0-6b70-40cf-b8ca-16d7e7f3fb0e.png)
 
@@ -127,7 +127,7 @@ Under accounts, create a folder called templates, then under that create a folde
 
 `accounts/templates/accounts/index.html`
 
-12. In the html file add the following:
+In the html file add the following:
 
 ```html
 <!DOCTYPE html>
@@ -151,7 +151,7 @@ Now restart (stop and start) the server and run your server at localhost:8000/ac
 
 Note, when you are adding new files and code python code it is best to start and stop the server. Usually, simply html changes you can just refresh the webpage without restarting the server. 
 
-12. Now create a folder called /static/images/, you will need to do this in the windows explorer option in Spyder by clicking on the `Open File` icon:
+Now create a folder called /static/images/, you will need to do this in the windows explorer option in Spyder by clicking on the `Open File` icon:
 
 ![image](https://user-images.githubusercontent.com/29664888/157606192-6af63d1b-6240-48a5-8ecf-92c29bc1d9d1.png)
 
@@ -179,7 +179,7 @@ Note, when you are adding new files and code python code it is best to start and
 ![image](https://user-images.githubusercontent.com/29664888/157604777-48619af7-22de-4788-aa90-ee8c70a757f0.png)
 
 
-13. Add `<img src="/static/images/map.jpg" style="width:100%"> ` in your `html`:
+Add `<img src="/static/images/map.jpg" style="width:100%"> ` in your `html`:
 
 ```html
 <!DOCTYPE html>
@@ -201,7 +201,7 @@ Download this image below by right-clicking and saving it as map.jpg and put it 
 
 ![image](https://user-images.githubusercontent.com/29664888/157604946-f3feb9b2-a6f8-4bc7-b6ee-490a929168a4.png)
 
-14. At the top of your `settings.py` add the following:
+At the top of your `settings.py` add the following:
 
 ```python
 import os
@@ -210,7 +210,7 @@ import os
 ![image](https://user-images.githubusercontent.com/29664888/157606512-b6d723c4-776e-4937-875a-2587fe865ca1.png)
 
 
-15. At the bottom your `settings.py` add the following:
+At the bottom your `settings.py` add the following:
 
 ```python
 STATICFILES_DIRS = [ os.path.join(BASE_DIR,'static')]
