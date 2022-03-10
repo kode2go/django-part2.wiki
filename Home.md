@@ -52,18 +52,20 @@ Django follows MVC pattern very closely but it uses slightly different terminolo
 
 ![image](https://user-images.githubusercontent.com/29664888/157619942-7f468c7d-f46f-4d89-a45b-b88a57e879b1.png)
 
+So the above picture shows you typical flow of a Django site chain of events.
+For example, in your browser you enter the following `editusername.com` link which directs you to a website that is run using Django. When someone goes to the site, Django will recognize someone has gone to `editusername.com`, but Django needs to know what to do when someone goes to this site. So it first checks if this url is in the `urls.py` file, which it is. Then Django knows that all links or urls must be associated to a function in the `views.py` file. So Django finds out that it is associated to function called `func editusername(newname)`. Now Django knows that the function must do something so it can return an html page with content. So what does the function do? Well:
+
 ```
-editusername.com
-
-urls.py:
- editusername.com -> views.py -> func editusername(newname)
-
 func editusername(newname):
  currentname = newname
- currentname -> model.py (name) -> sql database -> edit/update the name
+ currentname -> model.py (currentname) -> sql database -> edit/update the name
  currentname -> html 
 
 ```
+
+So the function gets the newname and puts in the currentname variable, it then goes to the `model.py` file and updates the currentname in the database. It then creates an html showing what the newname is.
+
+Below are two more examples of the Django flow of code:
 
 ![image](https://user-images.githubusercontent.com/29664888/157620193-ac3d7bd7-bb70-403b-8f55-1846fc053e3f.png)
 
@@ -71,13 +73,19 @@ func editusername(newname):
 
 # Front-end vs Back-end
 
+The frontend is the part of the website users can see and interact with such as the graphical user interface (GUI) and the command line including the design, navigating menus, texts, images, videos, etc. Backend, on the contrary, is the part of the website users cannot see and interact with. Here are few example in the image below:
+
 ![image](https://user-images.githubusercontent.com/29664888/157620646-f0a4b739-d1d2-435f-acbf-a471f1c27b92.png)
 
 # Fullstack Web Development
 
+A Full Stack Developer is someone who works with the Back End — or server side — of the application as well as the Front End, or client side. Full Stack Developers have to have some skills in a wide variety of coding niches, from databases to graphic design and UI/UX management in order to do their job well. Here is an example:
+
 ![image](https://user-images.githubusercontent.com/29664888/157620697-49c1e9a5-4ed1-40a9-9a5f-e34bcbcbdf29.png)
 
 # Webstack
+
+A Web stack is the collection of software required for Web development. At a minimum, a Web stack contains an operating system (OS), a programming language, database software and a Web server. LAMP is one commonly used Web stack. Here are a few examples:
 
 ![image](https://user-images.githubusercontent.com/29664888/157620730-bb74edb3-614b-44a7-b9a9-8ca701f72e18.png)
 
