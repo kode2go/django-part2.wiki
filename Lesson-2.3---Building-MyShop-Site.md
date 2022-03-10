@@ -46,8 +46,9 @@ We need
 3. `products.html`
 4. `customer.html`
 5. `navbar.html`
+6. `status.html`
 
-![image](https://user-images.githubusercontent.com/29664888/157608270-3fbf24d5-e6ba-4337-9dbd-73900295eaf7.png)
+![image](https://user-images.githubusercontent.com/29664888/157612535-bb7bd4d4-a19b-4002-8892-7ea82d2d49af.png)
 
 Now in each of the files add the following:
 
@@ -165,24 +166,7 @@ the base html that is used.
 
 4. Now lets add some CSS, firstly let us do the `navbar.html` file first.
 Go to: https://getbootstrap.com/docs/4.0/components/navbar/ choose the `Nav` html code and copy it
-and paste it into `navbar.html`:
-
-Then make some changes, remove:
-- disabled
--  <span class="sr-only">(current)</span>
-
-To change colour scheme from light to dark:
-
-```html
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-
-```
-To
-```html
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-```
-
-Your code should look like this that you must add to `navbar.html`:
+and paste it into `navbar.html`. We made some simple changes so the code should be the following in `navbar.html`:
 
 ```html
 
@@ -209,7 +193,6 @@ Your code should look like this that you must add to `navbar.html`:
 
 
 5. Now create a `status.html` file, with the following code: 
-https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/status.html
 
 ```html
 
@@ -261,8 +244,7 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 ![image](https://user-images.githubusercontent.com/29664888/157611620-10986006-619a-4209-a181-20d823d3331d.png)
 
 
-6. Now we are going to build the `dashboard.html` layout, get the the html code, and copy everything and put it inside the `block content tags`, here is the link:
-https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/dashboard.html
+6. Now we are going to build the `dashboard.html` layout, get the the html code, and copy everything and put it inside the `block content tags`:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -316,9 +298,7 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 ![image](https://user-images.githubusercontent.com/29664888/157611165-e8f5e8f4-ebf6-4597-95c6-639d8eeca41a.png)
 
 
-7. Now add some css to the status columns, get the css from 
-https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/main.html
-Then go to `main.html` and add the code under the last `<link rel...>`
+7. Now add some css to the status columns. Go to `main.html` and add the code under the last `<link rel...>`
 
 ```
 <style>		
@@ -349,8 +329,6 @@ Then go to `main.html` and add the code under the last `<link rel...>`
 
 
 8. For the `products.html` page, we just adding a table:
-From the link:
-https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/products.html
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -384,10 +362,7 @@ https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inherita
 ![image](https://user-images.githubusercontent.com/29664888/157611237-b42123e8-8d61-47da-84ce-766df09d0fed.png)
 
 
-9. Now for the `customers.html` page, from the link:
-https://github.com/divanov11/crash-course-CRM/blob/Part-3-Templates-and-Inheritance/crm1_v3_templates/accounts/templates/accounts/customer.html
-
-We have 3 rows, tables, search bar, and another table
+9. Now for the `customers.html` page we add 3 rows, tables, search bar, and another table, the code is the following:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -464,6 +439,7 @@ We have 3 rows, tables, search bar, and another table
 
 ![image](https://user-images.githubusercontent.com/29664888/157611304-77991853-9881-4476-9948-cd0bf0e1ba9c.png)
 
+Thats it! Check out your pages and see if you see the following:
 
 Main Page:
 
