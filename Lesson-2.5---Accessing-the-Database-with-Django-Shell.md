@@ -74,6 +74,12 @@ To get specific customer with a name you must use `.get` method and then to acce
 
 ![image](https://user-images.githubusercontent.com/29664888/157684162-0f1234e2-29c9-42ec-9710-ea870477889b.png)
 
+To show all the info for the first customer:
+
+`jack_frost.__dict__`
+
+![image](https://user-images.githubusercontent.com/29664888/157695145-c77411da-64e9-4aa4-81fc-5f71b44e0334.png)
+
 
 Now the issues comes if there are customers with the same name you can distinguish them in various ways, one way would be to use the `jack_frost.id` field as those are unique.
 
@@ -163,6 +169,16 @@ Lastly we can filter tags, using a many-to-many relation (note the __ between ta
 `product_tag__kitchen`
 
 ![image](https://user-images.githubusercontent.com/29664888/157690804-3523f7fe-abc2-4c7d-a27f-29ec4afa7d34.png)
+
+Another way to check if a variable contains a string is to do the following:
+
+```
+customer_contains = customers.filter(name__contains="Tony")
+customer_contains
+```
+
+![image](https://user-images.githubusercontent.com/29664888/157693929-ff8af46b-a549-47a8-857d-c32def53c3d1.png)
+
 
 Now what if we want to update the phone number of one of the customers, we would do it in the following way:
 
