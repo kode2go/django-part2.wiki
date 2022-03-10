@@ -1,4 +1,6 @@
-Welcome to the django-part2 wiki!
+Welcome to the Django Part 2
+
+This course will cover a more in-depth look into Django and Software Development
 
 # What is Django
 
