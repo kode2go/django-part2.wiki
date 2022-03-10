@@ -1,6 +1,6 @@
 ## Lesson 1: Environment Setup
 
-### Option 1 - Install Anaconda
+### Install Anaconda
 
 This the recommended method as Anaconda does a lot for you like installing Python and other useful packages that we will need. It also sets up a virtual environment quite easily using the Anaconda Navigator. So first off go ahead and install it, it works on all operating systems:
 
