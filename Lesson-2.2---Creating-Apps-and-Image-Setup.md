@@ -6,60 +6,12 @@ If you were able to get through lesson 1 then you have a good idea about how to 
 Apps are like sub projects of you main project. It is THE way to develop Django websites effectively. We will also look at something called the `Double folder` structure.
 
 ## Let's get started!
-So we are going to follow a similar strategy to what was done in lesson 1, with a few changes.
-
-We will be using Windows 10 and the Powershell (PS) to setup the Django environment. We are assuming you have Python 3.6 and later installed.
-
-Go to your terminal and install Django using the following steps:
-
-0. Install django:
- 
-`pip install django`
-
-1. Check now that django is installed by entering the following in PS:
-
-`django-admin`
-
-2. In PS go to folder location you want project to be stored, then create the project by entering the following code:
-
-`django-admin startproject projname`
-
-This will create the following folder structure:
-
-```python
-.../projname/
-- manage.py
-
-- projname/
-
-  - wsgi.py
-
-  - urls.py
-
-  - settings.py
-
-  - asgi.py
-```
-
-3. Start the server now by entering the following in your PS:
-
-`python .\manage.py runserver`
-
-> Note in the windows command line prompt you use `python manage.py runserver` but in PS there is `.\` required before manage.py.
-
-4. Create a superuser/admin by first setting up the default sqlite database by entering the following in your PS:
-
-`python .\manage.py migrate`
-
-Once you do this a new file called `db.sqlite3` should be added. This file is your default database.
-
-And then create the supersuer/admin by entering the following:
-
-`python .\manage.py createsuperuser`
-
-5. Now we are going create an app called `accounts`:
+1. In your main project file where `manage.py` is located let us create an app called `accounts`:
 
 `python manage.py startapp accounts`
+
+![image](https://user-images.githubusercontent.com/29664888/157600774-55b0bc60-6f16-4eb3-b79c-3a68fc9b004c.png)
+
 
 You should have a directory called accounts that looks like:
 
@@ -75,13 +27,22 @@ accounts/
     views.py
 ```
 
-6. Tell the project about new app in settings.py add the following: 
+Now because we will be editing a few files all the time let use an IDE, namely Spyder. You can use anyone you are comfortable with.
+So let us first open up Spyder and navigate to the main project file. Then open up the `settings.py` file. It is located in `myshop\myshop\settings.py`:
+
+![image](https://user-images.githubusercontent.com/29664888/157601517-d555ed90-3164-4007-87a6-2c79d904556e.png)
+
+
+So now, let us tell the Django project `myshop` about new app in the `settings.py` file by adding the following: 
 
 ```python INSTALLED_APPS =
 [... 'accounts',]
 ```
 
-7. Now go to accounts/views.py and add the following:
+![image](https://user-images.githubusercontent.com/29664888/157601780-8ae7cf44-3910-4289-abdb-884d5b31f9f8.png)
+
+
+7. Now go to `accounts/views.py` file and add the following:
 
 ```python
 from django.http import HttpResponse
@@ -91,7 +52,14 @@ def index(request):
     return HttpResponse("Hello, world. You're at the accounts index.")
 ```
 
-8. Next, create a file called accounts/urls.py and add the following code:
+![image](https://user-images.githubusercontent.com/29664888/157601969-a8c87ea9-a3a2-4018-babb-710eaa2e81e1.png)
+
+
+8. Next, create a file called accounts/urls.py 
+
+![image](https://user-images.githubusercontent.com/29664888/157602047-7b5c044b-5cf8-4b1e-bb51-2ee52ed51356.png)
+
+and add the following code:
 
 ```python
 from django.urls import path
@@ -103,7 +71,10 @@ urlpatterns = [
 ]
 ```
 
-9. Now go to projname/urls.py and update code so it looks like:
+![image](https://user-images.githubusercontent.com/29664888/157602166-b61bc9e2-04d5-48c9-b2bf-f6c321801db8.png)
+
+
+9. Now go to myshop/urls.py and update code so it looks like:
 
 - we added include as an import
 - we added a new path to the accounts app
@@ -118,10 +89,18 @@ urlpatterns = [
 ]
 ```
 
-Now run your server at localhost:8000/accounts to check if you setup everything correctly
+![image](https://user-images.githubusercontent.com/29664888/157602404-aa8e1574-5e88-4f4b-a411-a8e099069784.png)
 
-10. If you see "Hello, world. You're at the accounts index." then you have set things up correctly and we
-can go to the last few steps. The next step is to update accounts/views.py `render` a proper html like this:
+
+Now run your server at localhost:8000/accounts to check if you setup everything correctly:
+
+![image](https://user-images.githubusercontent.com/29664888/157602592-41c5b2c5-3028-4d08-a40d-6b74d21a5413.png)
+
+![image](https://user-images.githubusercontent.com/29664888/157602637-875bbf74-8b05-47ce-bcce-ede2fdae922d.png)
+
+
+10. If you see "Hello, world. You're at the accounts app." then you have set things up correctly and we
+can go to the last few steps. The next step is to update `accounts/views.py` to generate a proper html like this:
 
 ```python
 from django.shortcuts import render
@@ -134,9 +113,19 @@ def index(request):
 
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/157602895-8b29c38f-525a-4b88-a3da-9cb84dc735bd.png)
+
+
 11. Now we need to create the location of the html, this is where the `double folder` structure comes in.
-Under accounts, create a folder called templates, then under that create a folder called accounts and then an html file called index.html:
-accounts/templates/accounts/index.html
+Under accounts, create a folder called templates, then under that create a folder called accounts
+![image](https://user-images.githubusercontent.com/29664888/157603002-454299a0-6b70-40cf-b8ca-16d7e7f3fb0e.png)
+
+
+ and then an html file called index.html:
+
+![image](https://user-images.githubusercontent.com/29664888/157603121-f2ce1ae3-df3c-4f60-9928-0cd3e0bb3160.png)
+
+`accounts/templates/accounts/index.html`
 
 12. In the html file add the following:
 
@@ -154,7 +143,7 @@ accounts/templates/accounts/index.html
 </html>
 ```
 
-
+![image](https://user-images.githubusercontent.com/29664888/157603253-4424ff4b-3621-4385-bb96-855d7964db6b.png)
 
 Now restart the server and run your server at localhost:8000/accounts to check if you see the heading `Index Heading`. If so you are all ready to go!
 
