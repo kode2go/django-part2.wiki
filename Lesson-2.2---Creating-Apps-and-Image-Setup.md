@@ -153,7 +153,8 @@ Note, when you are adding new files and code python code it is best to start and
 
 12. Now create a folder called /static/images/, you will need to do this in the windows explorer option in Spyder by clicking on the `Open File` icon:
 
-![image](https://user-images.githubusercontent.com/29664888/157604532-0ac62a7b-f1f7-446b-b843-74a1ecfab735.png)
+![image](https://user-images.githubusercontent.com/29664888/157606192-6af63d1b-6240-48a5-8ecf-92c29bc1d9d1.png)
+
  so your folder structure looks like:
 
 ```python
@@ -206,12 +207,18 @@ Download this image below by right-clicking and saving it as map.jpg and put it 
 import os
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/157606512-b6d723c4-776e-4937-875a-2587fe865ca1.png)
+
+
 15. At the bottom your `settings.py` add the following:
 
 ```python
 STATICFILES_DIRS = [ os.path.join(BASE_DIR,'static')]
 MEDIA_URL = '/images/' 
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/157606561-f82b780a-867c-4f83-a9c3-220e06a6c258.png)
+
 
 
 
