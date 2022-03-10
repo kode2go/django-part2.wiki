@@ -456,4 +456,4 @@ Customer:
 
 
 
-That is all fine. Well done - a lot was covered!
+That is all fine. Well done - a lot was covered! On to [lesson 2.4](https://github.com/kode2go/django-part2/wiki/Lesson-2.4---Setup-The-Customer-Database)
