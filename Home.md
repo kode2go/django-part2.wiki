@@ -94,4 +94,7 @@ A Web stack is the collection of software required for Web development. At a min
 ![image](https://user-images.githubusercontent.com/29664888/157620730-bb74edb3-614b-44a7-b9a9-8ca701f72e18.png)
 
 
-In this course we will be going into more depth and examples looking at Models, Templates, and Views!
+***
+
+Great let us begin with the first lesson:
+[Lesson 2.1](https://github.com/kode2go/django-part2/wiki/Lesson-2.1---Environment-Setup)
