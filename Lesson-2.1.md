@@ -75,7 +75,7 @@ Linux and MacOS will use the default `Ctrl + C` stop your server by pressing `Ct
 
 Stop the server:
 
-![image](https://user-images.githubusercontent.com/29664888/157599548-09bd79de-be8a-47fa-81a8-0cac0dd0e33e.png)
+![image](https://user-images.githubusercontent.com/29664888/157600101-dc139940-4a04-4a41-bac4-ab09e1dfb5b0.png)
 
 Now let us setup our default sqlite database by entering the following in your command prompt:
 
