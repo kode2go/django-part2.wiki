@@ -1,4 +1,4 @@
-## Lesson 1: Environment Setup
+## Environment Setup
 
 ### Install Anaconda
 
