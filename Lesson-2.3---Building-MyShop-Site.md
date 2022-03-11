@@ -88,9 +88,9 @@ For `main.html`, it must have the following:
 
 ![image](https://user-images.githubusercontent.com/29664888/157608650-db1954d9-6ec6-47cf-a503-fc406149460d.png)
 
-**Note, we are not covering HTML in this course so if you are not sure what <p> and <h1> refer to then just copy and paste we are doing for now.
-Refer to these notes to give you an introduction into HTML: https://www.w3schools.com/html/
-**
+**Note, we are not covering HTML in this course so if you are not sure what `<p>` and `<h1>` refer to then just copy and paste we are doing for now.
+Refer to these notes to give you an introduction into HTML: https://www.w3schools.com/html/**
+
 
 `dashboard.html` must have the following:
 
