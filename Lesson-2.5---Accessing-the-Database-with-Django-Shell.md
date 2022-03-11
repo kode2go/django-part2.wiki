@@ -224,12 +224,18 @@ What about `total orders`, `orders delivered`, and `orders pending`. Here we can
 total_orders = orders.count()
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/157809271-c137fe11-bf32-4884-8fcf-e629e4abc117.png)
+
+
 And for `orders delivered` and `orders pending` we will need to sum those too on the condition of when it is delivered or pending so we will use filters:
 
 ```python
 delivered = orders.filter(status='Delivered').count()
 pending = orders.filter(status='Pending').count()
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/157809290-44894685-4a34-401c-b02e-7bc0189c5c57.png)
+
 
 Makes sense right? So in the next lesson we will be put everything together! Check out the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.6---Sending-Data-to-HTML).
 
