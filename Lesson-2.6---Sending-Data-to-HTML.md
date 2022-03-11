@@ -10,20 +10,16 @@ We can view the information of the customers, products, and orders in the admin 
 
 ![image](https://user-images.githubusercontent.com/63326895/122194083-64b58a00-ce95-11eb-840e-21b74316d067.png)
 
-Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, let us see how to do that.
+Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, remember we got these values in the previous lesson? Now we just need to add it to correct function in the `views.py` file. Since the `url` we want to display the data is in `dashboard.html` we know we need to add the variables in `home()` function as shown below. Firstly, we need to import the `model` classes so we can use it in `views.py` with `from .models import *`. Now to pass the data to the html, it needs to be in the format of dictionary. So you will see below we created a dictionary called `context` and passed all the variables to the render function as shown below:
 
 ```python
 from django.shortcuts import render
-from django.http import HttpResponse
-# Create your views here.
 from .models import *
 
 
 def home(request):
 	orders = Order.objects.all()
 	customers = Customer.objects.all()
-
-	total_customers = customers.count()
 
 	total_orders = orders.count()
 	delivered = orders.filter(status='Delivered').count()
@@ -34,7 +30,14 @@ def home(request):
 	'pending':pending }
 
 	return render(request, 'accounts/dashboard.html', context)
+```
 
+![image](https://user-images.githubusercontent.com/29664888/157810282-5ff9e4ec-6f42-4e28-a9dc-86ff64f66f5d.png)
+
+
+For the other pages we need `products` data, here we just passed as a dictionary inside the function:
+
+```
 def products(request):
 	products = Product.objects.all()
 
@@ -45,9 +48,14 @@ def customer(request):
 
 ```
 
- 
-0. Update `status.html`
+![image](https://user-images.githubusercontent.com/29664888/157810301-0d066103-6548-400a-b96d-cba6ff07f546.png)
 
+Ok, so how do we know access these variables in html page itself. Let us first do the `status.html` page. So we have the fields
+`Total Orders`, `Orders Delivered`, and `Orders Pending`. We also have variables with similar names. So if we want to use it
+in the html page we just use double curly brackets with the variable name like `{{var_name}}`. In our case we will be using
+`{{total_orders}}` for example. We place these in the empty place holders by the h3 tags: `<h3 class="card-title"></h3>` which becomes:
+`<h3 class="card-title">{{total_orders}}</h3>`. Now for all of them we do the following:
+ 
 ```html
 <br>
 
