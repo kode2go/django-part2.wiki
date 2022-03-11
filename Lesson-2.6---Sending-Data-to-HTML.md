@@ -131,7 +131,7 @@ But that will only show single customer or order information, we want to see all
 
 You must end the `for-loop` with `{% endfor %}`
 
-> Note, we are not covering HTML in this course so if you are not sure what <h3> and <td> refer to then just copy and paste we are doing for now.
+Note, we are not covering HTML in this course so if you are not sure what <h3> and <td> refer to then just copy and paste we are doing for now.
 
 Now update `dashboard.html` with the following:
 ```html
@@ -210,6 +210,7 @@ Refresh your browser and you should see:
 
 ![image](https://user-images.githubusercontent.com/29664888/157812857-da38b27d-7ca5-436c-b16a-357b2941c848.png)
 
+Note the lines `<td><a href="">Update</a></td>` and `<td><a href="">Delete</a></td>` are placeholders for buttons we will use later.
 
 Now let us update the `products.html` page as well:
 
@@ -255,40 +256,7 @@ Now if you refresh your page you should see:
 
 ![image](https://user-images.githubusercontent.com/29664888/157813247-b385893a-d8d1-43d5-9f4d-e8d613bd0c67.png)
 
+Note, don't try and query in the template/html itself, do the query in the view, then just pass that
+variable to template.
 
-
-
-6. Now create some buttons for update and remove
-```python
-<td><a href="">Update</a></td>
-<td><a href="">Delete</a></td>
-```
-7. Now add some stats with the dashboard, 
-
-Note, don't try and query in tempalte html,
-do the query in the view, then just pass that
-variable to template. So in view.py in home function add:
-```python
-total_customers = customers.count()
-# total_orders = Order.objects.all().count()
-total_orders = orders.count()
-delivered = orders.filter(status='Delivered').count()
-pending = orders.filter(status='Pending').count()
-```
-Then add to context:
-```python
-context = {'orders':orders, 'customers':customers,
-	'total_customers':total_customers,'total_orders':total_orders,
-	'delivered':delivered,'pending':pending}
-```
-Note the reason why we can use theses in status
-as it is inheriting or is a child of dashboard.
-
-Sow add the variables in the card titles:
-```
-<h3 class="card-title"> HERE </h3>
-
-<h3 class="card-title">{{total_orders}}</h3>
-<h3 class="card-title">{{delivered}}</h3>
-<h3 class="card-title">{{pending}}</h3>
-```
+Great, that is the end of this lesson! On to the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.7---Dynamic-URL-Routing)
