@@ -1,11 +1,52 @@
 # Lesson QuerySet to HTML
 
-Render data to templates and using template tags and do similar querysets in 
-templates like we did in shell
+Ok so now we want to start putting some data into our pages. So we will have to connect our data from our database to the html somehow. To do this
+we need to remember the Django MTV (Model-Template-View) structure. That is the model is to define and manage data to and from the database. Then in the
+view we can access and store the variables we defined in the model like we did in the shell in the previous lesson. The view will do the queryset and then output an html and django will present it to the user. So the terminology that Django uses for serving/showing html pages is called templates. In the actual html pages or templates we can access the variables stored in views, these variables are also known as template tags. We can do similar queries in htmls/templates as we did in the shell too.
+
+Let us begin!
+
+We can view the information of the customers, products, and orders in the admin page but the users cannot see it as they are restricted from the admin page. We only want to display certain information on our dashboard to users. So it should look something like this:
 
 ![image](https://user-images.githubusercontent.com/63326895/122194083-64b58a00-ce95-11eb-840e-21b74316d067.png)
 
-0. Update status.html
+Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, let us see how to do that.
+
+```python
+from django.shortcuts import render
+from django.http import HttpResponse
+# Create your views here.
+from .models import *
+
+
+def home(request):
+	orders = Order.objects.all()
+	customers = Customer.objects.all()
+
+	total_customers = customers.count()
+
+	total_orders = orders.count()
+	delivered = orders.filter(status='Delivered').count()
+	pending = orders.filter(status='Pending').count()
+
+	context = {'orders':orders, 'customers':customers,
+	'total_orders':total_orders,'delivered':delivered,
+	'pending':pending }
+
+	return render(request, 'accounts/dashboard.html', context)
+
+def products(request):
+	products = Product.objects.all()
+
+	return render(request, 'accounts/products.html', {'products':products})
+
+def customer(request):
+	return render(request, 'accounts/customer.html')
+
+```
+
+ 
+0. Update `status.html`
 
 ```html
 <br>
@@ -123,38 +164,6 @@ templates like we did in shell
 
 2. Update view.py
 
-```python
-from django.shortcuts import render
-from django.http import HttpResponse
-# Create your views here.
-from .models import *
-
-
-def home(request):
-	orders = Order.objects.all()
-	customers = Customer.objects.all()
-
-	total_customers = customers.count()
-
-	total_orders = orders.count()
-	delivered = orders.filter(status='Delivered').count()
-	pending = orders.filter(status='Pending').count()
-
-	context = {'orders':orders, 'customers':customers,
-	'total_orders':total_orders,'delivered':delivered,
-	'pending':pending }
-
-	return render(request, 'accounts/dashboard.html', context)
-
-def products(request):
-	products = Product.objects.all()
-
-	return render(request, 'accounts/products.html', {'products':products})
-
-def customer(request):
-	return render(request, 'accounts/customer.html')
-
-```
 
 3. Update products.html
 
