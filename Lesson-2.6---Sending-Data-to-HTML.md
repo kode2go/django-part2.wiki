@@ -131,7 +131,9 @@ But that will only show single customer or order information, we want to see all
 
 You must end the `for-loop` with `{% endfor %}`
 
-**Note, we are not covering HTML in this course so if you are not sure what `<h3>` and `<td>` refer to then just copy and paste we are doing for now. Refer to this link for an introduction into HTML - https://www.w3schools.com/html/ **
+**Note, we are not covering HTML in this course so if you are not sure what `<h3>` and `<td>` refer to then just copy and paste we are doing for now. Refer to this link for an introduction into HTML - https://www.w3schools.com/html/**
+
+
 
 Now update `dashboard.html` with the following:
 ```html
