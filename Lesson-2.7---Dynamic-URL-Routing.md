@@ -134,8 +134,7 @@ using the template tags:
 ![image](https://user-images.githubusercontent.com/29664888/157828125-193f9cb0-b306-42cc-814f-0f13a5ee1eea.png)
 
 Lastly, how do we bring all of this together! Well now we need to update the `dashboard.html`. Here we need to select the specific
-customer we want. So what we are going to do is add this line `<td><a class="btn btn-sm btn-info" href="{% url 'customer' customer.id %}">View</a></td>`
-next to the customer details like this:
+customer we want. So what we are going to do is add this line `<td><a class="btn btn-sm btn-info" href="{% url 'customer' customer.id %}">View</a></td>` next to the customer details like this:
 
 ![image](https://user-images.githubusercontent.com/29664888/157828541-9a5a27ed-fa7c-4e0e-b9ec-5769f75acf9b.png)
 
@@ -209,6 +208,8 @@ So the full code for `dashboard.html` would be:
 {% endblock %}
 ```
 
+We also added some CSS features to the update and delete buttons.
+
 Now if you refresh your browser you should see:
 
 ![image](https://user-images.githubusercontent.com/29664888/157829016-b93a8c6a-b04b-40d4-9e8b-fe450a3a0b83.png)
@@ -265,34 +266,7 @@ add `<img src="{% static 'images/logo.png' %}">` to your code. Then we are going
 ![image](https://user-images.githubusercontent.com/29664888/157832633-6f332c0e-5188-4fbb-bb1a-9e0802334de4.png)
 
 
-Side add a blank heading to line up table in dashboard:
-```html
-<th></th>
-
-<div class="row">
-	<div class="col-md-5">
-		<h5>CUSTOMERS:</h5>
-		<hr>
-		<div class="card card-body">
-			<a class="btn btn-primary  btn-sm btn-block" href="">Create Customer</a>
-			<table class="table table-sm">
-				<tr>
-					<th></th>
-					<th>Customer</th>
-					<th>Phone</th>
-				</tr>
-```
-3. Add some BS to the dashboard buttons for view, update, and delete
-
-```
-class = "btn btn-sm btn-info"
-class = "btn btn-sm btn-danger"
-```
-
-Notice if you hover over the view you see the customer id using the dynamic url.
-![image](https://user-images.githubusercontent.com/63326895/127292733-861d9a5f-b281-481c-970d-adffda4a973a.png)
-
-
 ***
 
-Ref: https://www.youtube.com/watch?v=HhjnQIpXqPc&list=PL-51WBLyFTg2vW-_6XBoUpE7vpmoR3ztO&index=9
+Great that is it for this lesson! On the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.8---CRUD-Froms-(Create,-Remove,-Update,-Delete))
+
