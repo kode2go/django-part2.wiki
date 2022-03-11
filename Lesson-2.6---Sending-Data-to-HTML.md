@@ -8,7 +8,7 @@ Let us begin!
 
 We can view the information of the customers, products, and orders in the admin page but the users cannot see it as they are restricted from the admin page. We only want to display certain information on our dashboard to users. So it should look something like this:
 
-![image](https://user-images.githubusercontent.com/63326895/122194083-64b58a00-ce95-11eb-840e-21b74316d067.png)
+![image](https://user-images.githubusercontent.com/29664888/157834290-2d7a2c66-a343-481c-b36b-a89444a799b9.png)
 
 Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, remember we got these values in the previous lesson? Now we just need to add it to correct function in the `views.py` file. Since the `url` we want to display the data is in `dashboard.html` and `status.html` is an extension of `dashboard.html` we know we need to add the variables in `home()` function as shown below. Firstly, we need to import the `model` classes so we can use it in `views.py` with `from .models import *`. Now to pass the data to the html, it needs to be in the format of dictionary. So you will see below we created a dictionary called `context` and passed all the variables to the render function as shown below:
 
