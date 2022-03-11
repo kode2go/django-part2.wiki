@@ -1,6 +1,10 @@
 
 Dynamic URL Routing & Templates
 
+Consider a website that has thousands of customers each with a unique customer page. You don’t necessarily need thousands of routes or urls to serve those pages, but you do need the ability to capture variables from the URL so that one route pattern can handle many different pages. In this lesson, we’ll explore a little bit more about Dynamic URL Patterns and values in Django.
+
+We will be working with customer page.
+
 1. `views.py`
 
 ```python
