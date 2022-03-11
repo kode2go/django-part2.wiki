@@ -203,3 +203,36 @@ Summary of query sets to the database:
 
 `queryset = Customer.objects.all() -> .get() .filter() .exclude()`
 
+# What we need for our site
+
+So in practice, the shell is used to get a hands-on feel of what is happening on your database and to try out querysets. 
+Now what do we need it for? If you look at our pages we created we need to fill in some information, like `orders`, `customers`, `total orders`, `orders delivered`, and `orders pending`. So how do we get that. Remember that these querysets we will be putting in our `views.py` file. 
+
+So to get `orders`, `customers`, and `products` should be straight forward we have done similar things above already:
+
+```python
+orders = Order.objects.all()
+customers = Customer.objects.all()
+products = Product.objects.all()
+```
+
+![image](https://user-images.githubusercontent.com/29664888/157808522-c9f5ee6a-ff9b-4ed3-af55-42798d2f23af.png)
+
+What about `total orders`, `orders delivered`, and `orders pending`. Here we can use some built in features and filters. Now for `total orders` we know this is just the sum of all the orders so we can do this:
+
+```python
+total_orders = orders.count()
+```
+
+And for `orders delivered` and `orders pending` we will need to sum those too on the condition of when it is delivered or pending so we will use filters:
+
+```python
+delivered = orders.filter(status='Delivered').count()
+pending = orders.filter(status='Pending').count()
+```
+
+Makes sense right? So in the next lesson we will be put everything together! Check out the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.6---Sending-Data-to-HTML).
+
+
+
+
