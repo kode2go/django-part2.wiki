@@ -10,7 +10,7 @@ We can view the information of the customers, products, and orders in the admin 
 
 ![image](https://user-images.githubusercontent.com/63326895/122194083-64b58a00-ce95-11eb-840e-21b74316d067.png)
 
-Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, remember we got these values in the previous lesson? Now we just need to add it to correct function in the `views.py` file. Since the `url` we want to display the data is in `dashboard.html` we know we need to add the variables in `home()` function as shown below. Firstly, we need to import the `model` classes so we can use it in `views.py` with `from .models import *`. Now to pass the data to the html, it needs to be in the format of dictionary. So you will see below we created a dictionary called `context` and passed all the variables to the render function as shown below:
+Ok, so how are we going to get all this information? Well, let us first look at the `status.html` section. It has variables that store information regarding the `total orders`, `orders delivered`, and `orders pending`. So these variables must have been queried in `view.py` somewhere, remember we got these values in the previous lesson? Now we just need to add it to correct function in the `views.py` file. Since the `url` we want to display the data is in `dashboard.html` and `status.html` is an extension of `dashboard.html` we know we need to add the variables in `home()` function as shown below. Firstly, we need to import the `model` classes so we can use it in `views.py` with `from .models import *`. Now to pass the data to the html, it needs to be in the format of dictionary. So you will see below we created a dictionary called `context` and passed all the variables to the render function as shown below:
 
 ```python
 from django.shortcuts import render
@@ -100,7 +100,40 @@ in the html page we just use double curly brackets with the variable name like `
 	</div>
 </div>
 ```
-1. Update dashboard.html
+
+Now run your server and go to the `dashboard.html` page. Note that you may see an indent error like this:
+
+![image](https://user-images.githubusercontent.com/29664888/157811179-53e14325-485c-4ccc-91c8-c23a9d562325.png)
+
+Again, just fix it by selecting everything in the file and clicking on `Fix indention`:
+
+![image](https://user-images.githubusercontent.com/29664888/157811267-4c5d28d6-1a88-4a9b-810f-b8dc786cc439.png)
+
+This happens sometimes if you copy and past code.
+
+So if you run your server and go to the browser you should see the following:
+
+![image](https://user-images.githubusercontent.com/29664888/157811405-ebb32cea-e884-4f5c-b7c4-abd3b819dddd.png)
+
+Now we still need to fill in the customer and order information. We do that in the same way. For example the customer name and phone number
+we can access with `{{customer.name}}` and `{{customer.phone}}` and the order information with `<td>{{order.product}}</td>`,`<td>{{order.date_created}}</td>`,`<td>{{order.status}}</td>`. 
+
+But that will only show single customer or order information, we want to see all of them. So we can use a simple `for-loop` using `{% for i in list %}` like this:
+
+```html
+{% for customer in customers %}
+<tr>
+	<td>{{customer.name}}</td>
+	<td>{{customer.phone}}</td>
+</tr>
+{% endfor %}
+```
+
+You must end the `for-loop` with `{% endfor %}`
+
+> Note, we are not covering HTML in this course so if you are not sure what <h3> and <td> refer to then just copy and paste we are doing for now.
+
+Now update `dashboard.html` with the following:
 ```html
 {%  extends 'accounts/main.html' %}
 
@@ -169,11 +202,16 @@ in the html page we just use double curly brackets with the variable name like `
 {% endblock %}
 
 ```
+![image](https://user-images.githubusercontent.com/29664888/157813108-601cbb38-3b1f-4f93-a471-168d52ed72f9.png)
+![image](https://user-images.githubusercontent.com/29664888/157813147-7da1ef52-a352-48bd-ab00-c5d9ea9fffa7.png)
 
-2. Update view.py
+
+Refresh your browser and you should see:
+
+![image](https://user-images.githubusercontent.com/29664888/157812857-da38b27d-7ca5-436c-b16a-357b2941c848.png)
 
 
-3. Update products.html
+Now let us update the `products.html` page as well:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -211,153 +249,14 @@ in the html page we just use double curly brackets with the variable name like `
 
 {% endblock content %}
 ```
+![image](https://user-images.githubusercontent.com/29664888/157813183-93214c67-8bf0-49b7-8680-52efa295f25e.png)
 
-We want to fill out the product page by querying from the DB and display in the HTMl, we do this in views.
-So in accounts/views.py first add
-```
-    from .models import *
-```
-Then in the products funtion add, so we can now pass them into the template:
-```
-    products = Product.objects.all()
-```
-And then also add it to the render:
-```
-    return render(request, 'accounts/products.html', {'products':products})
-```
-Note we call {'name_of_key':key}
-So now we can use products in the templates
+Now if you refresh your page you should see:
 
-Now you can go to the template for products.html and add the loop just under the table column names
+![image](https://user-images.githubusercontent.com/29664888/157813247-b385893a-d8d1-43d5-9f4d-e8d613bd0c67.png)
 
-So make a for loop:
 
-```
 
-						{% for i in products %}
-						<tr>
-							<td>{{i.name}}</td>
-						</tr>
-						{% endfor %}
-
-```
-Note:
-```
-The <table> tag defines an HTML table. Each table row is defined with a <tr> tag. Each table header is
- defined with a <th> tag. Each table data/cell is defined with a <td> tag. By default, the text in <th> elements are bold and centered.
-```
-
-```html
-						{% for i in products %}
-
-							{{i.name}}
-
-						{% endfor %}
-```
-Would just print the names, one next to each other not in a row
-```html
-						{% for i in products %}
-						<tr>
-							{{i.name}}
-						</tr>		
-						{% endfor %}
-```
-Does the same as the previous step as you must assign the variable with the <td> tag to indicate
-it needs to be assigned to a cell
-```html
-
-						{% for i in products %}
-						
-							<td>{{i.name}}</td>
-							
-						{% endfor %}
-```
-Now this one assigns it to a cell but in one row we we want for each new row assign a new variable.
-
-Note difference between:
-```html
-
-						<tr> # Specifies only in one row assign these data values in the table
-							<td>Product</td>
-							<td>Category</td>
-							<td>Price</td>
-						</tr>
-```
-And: # only in one row assign these as headers
-```html
-						<tr>
-							<th>Product</th>
-							<th>Category</th>
-							<th>Price</th>
-						</tr>
-
-```
-2. Now to fill out the rest of the products info like category and price, just add it to the for loop:
-```html
-						{% for i in products %}
-						<tr>
-							<td>{{i.name}}</td>
-							<td>{{i.category}}</td>
-							<td>{{i.price}}</td>
-						</tr>
-						{% endfor %}
-
-```
-3. Now lets fill out the rest of the pages, start with the dashboard...
-Go to views.py then the dashboard function "home" and query out all the variables we want to display in the template:
-
-```python
-orders = Order.objects.all()
-customers = Customer.objects.all()
-
-context = {'orders':orders, 'customers':customers}
-```
-and then add context to the return render:
-```
-    return render(request, 'accounts/dashboard.html',context)
-```
-
-4. Now go to dashboard template, and under the </tr> tag
-for the "CUSTOMERS Card" add:
-```python
-	{% for customer in customers %}
-	<tr>
-		<td>{{customer.name}}</td>
-		<td>{{customer.phone}}</td>
-
-	</tr>
-
-	{% endfor %}
-```
-Also changes
-```python
-				<tr>
-					<th></th>
-					<th>Customer</th>
-					<th>Phone</th>
-				</tr>
-
-				from
-
-				<tr>
-					<th></th>
-					<th>Customer</th>
-					<th>Orders</th>
-				</tr>
-```
-
-5. Now do the same a little below for the "last 5 orders"
-```python
-				{% for order in orders %}
-				<tr>
-					<td>{{order.product}}</td>
-					<td>{{order.date_created}}</td>
-					<td>{{order.status}}</td>
-				</tr>
-
-				{% endfor %}
-```
-Side: changed date_created from date_creatd
 
 6. Now create some buttons for update and remove
 ```python
