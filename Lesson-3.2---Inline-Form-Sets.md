@@ -62,7 +62,7 @@ def createOrder(request,pk):
     if request.method == 'POST':
         print('Printing POST:', request.POST)
         form = OrderForm(request.POST)
-        if form.is_valid:
+        if form.is_valid():
             form.save()
             return redirect('/accounts/')
             # will send us back to dashboard
@@ -129,7 +129,7 @@ def createOrder(request,pk):
     if request.method == 'POST':
         print('Printing POST:', request.POST)
         formset = OrderFormSet(request.POST, instance=customer)
-        if formset.is_valid:
+        if formset.is_valid():
             formset.save()
             return redirect('/accounts/')
             # will send us back to dashboard
