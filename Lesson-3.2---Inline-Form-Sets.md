@@ -1,3 +1,5 @@
+So we saw how we can easily add form in Django. However, we don't just want one form. So inline form sets - just creates multiple django forms. Also, there is parent-child relationship between customer and product. So we want the parent or customer to add a product not an external form to select the product and the customer. So we are going to improve the flow of our forms here too.
+
 1. In `customer.html` update the delete button to place order:
 
 ```html
@@ -20,6 +22,9 @@
 	</div>
 
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158024506-c0e374ab-ee31-4bbd-8ff8-5e0b5b5149bd.png)
+
 
 2. In `dashboard.html` remove `Create Order`:
 
