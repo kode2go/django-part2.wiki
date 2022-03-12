@@ -1,6 +1,9 @@
-1. `pip install django-filter`
+Now a very important feature that you will always need on a website is searching functionality. And that is what we will cover here.
+
+1. Firstly, do `pip install django-filter`
 
 * note the dash when installing and the underscore when using * 
+
 2. `settings.py`:
 
 ```python
