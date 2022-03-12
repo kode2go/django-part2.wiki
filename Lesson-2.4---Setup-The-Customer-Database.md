@@ -221,4 +221,4 @@ Run the server again and to the admin page and add the following:
 
 
 ***
-This is the end of the first section of the course!
+This is the end of the first section of the course! On to the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.5---Accessing-the-Database-with-Django-Shell)
