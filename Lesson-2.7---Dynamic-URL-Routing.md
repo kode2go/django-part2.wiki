@@ -268,5 +268,5 @@ add `<img src="{% static 'images/logo.png' %}">` to your code. Then we are going
 
 ***
 
-Great that is it for this lesson! On the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-2.8---CRUD-Froms-(Create,-Remove,-Update,-Delete))
+Great that is it for this lesson! On the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-3.1---CRUD-Froms-(Create,-Remove,-Update,-Delete))
 
