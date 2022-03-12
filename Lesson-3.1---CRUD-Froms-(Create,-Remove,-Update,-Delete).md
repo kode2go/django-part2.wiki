@@ -94,7 +94,7 @@ def createOrder(request):
 
 And also now update `order_form.html` by adding the template tag `{{form}}` just below `<form action="" method="POST">`:
 
-![image](https://user-images.githubusercontent.com/29664888/158021954-9a10a971-a068-457f-828a-ca6bd40c9119.png)
+![image](https://user-images.githubusercontent.com/29664888/158022970-76abfd2c-8384-4212-9f8e-0342e7af40a4.png)
 
 8. Refresh your page and you should see:
 
@@ -181,7 +181,7 @@ we defined in `views.py` as the `pk` argument in `def updateOrder(request, pk):`
 {% endblock %}
 ```
 
-14. In `views.py` create a function called `deleteOrder` with the following:
+14. At the end of `views.py` create a function called `deleteOrder` with the following:
 
 ```python
 def deleteOrder(request, pk):
@@ -192,6 +192,8 @@ def deleteOrder(request, pk):
     context = {'item':order}
     return render(request, 'accounts/delete.html',context)
 ``` 
+
+Note, that `order.delete()` is a Django command we could have done in the Django shell terminal too.
 
 15. In models.py add the following to the `Order` class:
 
