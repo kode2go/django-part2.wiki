@@ -20,6 +20,9 @@ INSTALLED_APPS = [
 
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/158026472-33e6d4f4-471d-4962-850d-8e46a9fdbe02.png)
+
+
 3. Create file called `filters.py` with:
 
 ```python
@@ -32,7 +35,10 @@ class OrderFilter(django_filters.FilterSet):
 		fields = '__all__'
 ```
 
-4. Now in `views.py` add the filtering in the `customer` function:
+4. Now in `views.py` add an import `from .filters import OrderFilter` and the filtering in the `customer` function:
+
+![image](https://user-images.githubusercontent.com/29664888/158026461-63e50620-4051-4f2a-86a9-97478b4fab9f.png)
+
 
 ```python
 def customer(request, pk_test):
@@ -49,6 +55,10 @@ def customer(request, pk_test):
     return render(request, 'accounts/customer.html',context)
 
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158026458-bb5668da-b02e-47ab-98f2-8fbca74561a1.png)
+
+
 5. Now let us customize our `filter.py`:
 
 ```python
@@ -61,7 +71,6 @@ class OrderFilter(django_filters.FilterSet):
 
 	start_date = DateFilter(field_name="date_created",lookup_expr='gte')
 	end_date = DateFilter(field_name="date_created",lookup_expr='lte')
-	note = CharFilter(field_name='note', lookup_expr='icontains')
 
 	class Meta:
 		model = Order 
@@ -69,50 +78,31 @@ class OrderFilter(django_filters.FilterSet):
 		exclude = ['customer','date_created']
 ```
 
-6. Add a `note` field to the `Order` class in `models.py`:
-
-```python
-note = models.CharField(max_length=200, null=True)
-```
-
-Do a makemigrations and migrate...
-
-7. Update the `customer.html` page by removing category and replacing it with `note`:
+And then also adding the template tag `{{myFilter.form}}` in `customer.html` where the `Search` button is located:
 
 ```html
+<br>
 <div class="row">
-	<div class="col-md">
+	<div class="col">
 		<div class="card card-body">
-			<table class="table table-sm">
-				<tr>
-					<th>Product</th>
-					<th>Note</th>
-					<th>Date Orderd</th>
-					<th>Status</th>
-					<th>Update</th>
-					<th>Remove</th>
-				</tr>
-
-				{% for order in orders %}
-				<tr>
-
-					<td>{{order.product}}</td> 
-					<!-- or order.product.name -->
-					<td>{{order.note}}</td> 
-					<td>{{order.date_created}}</td> 
-					<td>{{order.status}}</td>
-					<td><a class="btn btn-sm btn-info" href="{% url 'updateOrder' order.id %}">Update</a></td>
-					<td><a class="btn btn-sm btn-danger" href="{% url 'deleteOrder' order.id %}">Delete</a></td>
-
-				</tr>
-				{% endfor %}
-			</table>
+			<form method="get">
+			         {{myFilter.form}}
+    
+		    <button class="btn btn-primary" type="submit">Search</button>
+		  </form>
 		</div>
 	</div>
+	
 </div>
+<br>
 ```
 
- ![image](https://user-images.githubusercontent.com/63326895/127402102-3c8e1df4-55fe-4985-88c0-d7c885e7a354.png)
+![image](https://user-images.githubusercontent.com/29664888/158026398-9ad697c5-950f-454d-b870-4b439d065986.png)
+
+So now you can filter the table based on the various conditions:
+
+![image](https://user-images.githubusercontent.com/29664888/158026413-a57bb750-93db-4c95-bc8c-eec3433b3711.png)
+
 
 ***
 
