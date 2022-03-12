@@ -51,6 +51,7 @@ path('create_order/', views.createOrder, name='createOrder'),
 ![image](https://user-images.githubusercontent.com/29664888/158022023-417771cf-fea9-49f0-b40f-a85a4d77205c.png)
 
 5. Run your server and check that the `Create Order` button works. 
+
 ![image](https://user-images.githubusercontent.com/63326895/127293041-a6c5fba7-1f45-4a6a-99a0-b87d20b8d9e0.png)
 
 6. Create a file called `forms.py` and add the following:
@@ -68,7 +69,11 @@ class OrderForm(ModelForm):
 ![image](https://user-images.githubusercontent.com/29664888/158021975-5cf97033-f48c-4e37-8087-80335c15f5a1.png)
 
 
-7. In views.py add the import: `from .forms import OrderForm` and then update `createOrder`:
+7. In views.py add the import: `from .forms import OrderForm` and add `redirect` next to `import render`:
+
+![image](https://user-images.githubusercontent.com/29664888/158022329-bcb1427f-754c-477f-8c75-739d129797de.png)
+
+and then update `createOrder` to handle how a form is used and saved:
 
 ```python
 
@@ -98,12 +103,9 @@ And also now update `order_form.html` by adding the template tag `{{form}}` just
 
 9. Fill in the form and submit so you should see the following in your terminal:
 
-```
-[28/Jul/2021 09:11:13] "GET /accounts/create_order/ HTTP/1.1" 200 3032
-Printing POST: <QueryDict: {'csrfmiddlewaretoken': ['4QswsavIf8fEb96xK5St9ncmAWM9vbheZRQFKh7G64GfLsB1s7M3dcUOOhJxq5UU'], 'customer': ['1'], 'product': ['1'], 'status': ['Pending'], 'Submit': ['Submit Query']}>
-[28/Jul/2021 09:11:17] "POST /accounts/create_order/ HTTP/1.1" 200 3032
+![image](https://user-images.githubusercontent.com/29664888/158022060-bd33befe-6059-4c46-a941-fe6bdb7ab0ac.png)
 
-```
+![image](https://user-images.githubusercontent.com/29664888/158022276-d643dca1-5d5a-48b0-b1df-8c838d34e986.png)
 
 10. In `views.py` add `redirect` to import shortcuts and then create another function called `updateOrder`:
 
