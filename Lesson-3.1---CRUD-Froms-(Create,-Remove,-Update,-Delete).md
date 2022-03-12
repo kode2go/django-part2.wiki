@@ -233,38 +233,6 @@ We actually want to see the name of the product. So in `views.py` add the follow
 
 ![image](https://user-images.githubusercontent.com/29664888/158023416-b153b8c4-1a02-4818-b173-4e472f7d293a.png)
 
-
-## CSS and Styling
-
-1. In `order_form.html` and `delete.html` add this:
-
-```html
-<br>
-
-<div class="row">
-	<div class="col-md-6">
-		<div class="card card-body">
-
-
-
-		</div>
-	</div>
-</div>
-
-```
-
-2. In `delete.html` give the buttons css:
-
-```html
-<a class="btn btn-warning" href="{% url 'home' %}">Cancel</a>
-<input class="btn btn-danger" type="submit" name="Confirm">
-```
-
-
-***
-
-Ref:  https://www.youtube.com/watch?v=EX6Tt-ZW0so&list=PL-51WBLyFTg2vW-_6XBoUpE7vpmoR3ztO&index=11
-
 ~~~~~~~~~~~~~~~~~~~Lesson 10:~~~~~~~~~~~~~~~~~~~~
 
 !!! LOOK AT PHP FORMS HERE TOO !!!
