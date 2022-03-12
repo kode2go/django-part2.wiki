@@ -236,3 +236,8 @@ We actually want to see the name of the product. So in `views.py` add the follow
 ```
 
 ![image](https://user-images.githubusercontent.com/29664888/158023416-b153b8c4-1a02-4818-b173-4e472f7d293a.png)
+
+So you try to delete an order you should see this now:
+
+![image](https://user-images.githubusercontent.com/29664888/158024431-ebe01258-32c6-43d9-a7cc-a2a0a4bf01f6.png)
+
