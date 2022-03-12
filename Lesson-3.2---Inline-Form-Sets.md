@@ -1,4 +1,4 @@
-So we saw how we can easily add form in Django. However, we don't just want one form. So inline form sets - just creates multiple django forms. Also, there is parent-child relationship between customer and product. So we want the parent or customer to add a product not an external form to select the product and the customer. So we are going to improve the flow of our forms here too.
+So we saw how we can easily add form in Django. However, we don't just want one form. So inline form sets - just creates multiple django forms. Also, there is parent-child relationship between customer and product. So we want the parent or customer to add a product not an external form to select the product and the customer. So we are going to improve the flow of our forms here too. Note there are more sophisticated ways of choosing products that you find on most e-commerce pages but that will take time to learn. This course is still teaching the fundamentals!
 
 1. In `customer.html` update the delete button to place order and add `{{customer.name}}` in `<h5> Customer` tag :
 
