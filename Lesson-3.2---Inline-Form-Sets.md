@@ -1,6 +1,6 @@
 So we saw how we can easily add form in Django. However, we don't just want one form. So inline form sets - just creates multiple django forms. Also, there is parent-child relationship between customer and product. So we want the parent or customer to add a product not an external form to select the product and the customer. So we are going to improve the flow of our forms here too.
 
-1. In `customer.html` update the delete button to place order:
+1. In `customer.html` update the delete button to place order and add `{{customer.name}}` in `<h5> Customer` tag :
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -12,7 +12,7 @@ So we saw how we can easily add form in Django. However, we don't just want one 
 <div class="row">
 	<div class="col-md">
 		<div class="card card-body">
-			<h5>Customer:</h5>
+			<h5>Customer: {{customer.name}}</h5>
 			<hr>			
 			<a class="btn btn-outline-info  btn-sm btn-block" href="">Update Customer</a>
 			<!-- Change Delete to Place -->
@@ -92,6 +92,20 @@ urlpatterns = [
 ]
 ```
 ![image](https://user-images.githubusercontent.com/63326895/127395148-322ef30d-8b25-44b4-838a-05804a1de537.png)
+
+Now to test it all works, let us click on `View` for `Jack Frost`, you should then see:
+
+![image](https://user-images.githubusercontent.com/29664888/158024803-b8894b85-574f-4697-a3ec-e23493926859.png)
+
+
+![image](https://user-images.githubusercontent.com/29664888/158024787-0023d7f1-1e4c-4ae8-b68b-0e38b2ddb880.png)
+
+Then you click on place order and you should see:
+
+![image](https://user-images.githubusercontent.com/29664888/158024738-2b7d4ad6-a92a-4597-a6c9-1e62f6e968a4.png)
+
+Notice, the customer name is already filled in.
+
 
 5. To get multiple forms add the following import to `views.py`:
 
