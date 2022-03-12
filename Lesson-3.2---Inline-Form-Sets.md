@@ -95,9 +95,6 @@ urlpatterns = [
 
 Now to test it all works, let us click on `View` for `Jack Frost`, you should then see:
 
-![image](https://user-images.githubusercontent.com/29664888/158024803-b8894b85-574f-4697-a3ec-e23493926859.png)
-
-
 ![image](https://user-images.githubusercontent.com/29664888/158024787-0023d7f1-1e4c-4ae8-b68b-0e38b2ddb880.png)
 
 Then you click on place order and you should see:
