@@ -1,6 +1,8 @@
 # CRUD - Forms to Create, remove, update, delete
 
-Now we can add items and create orders in the admin page but we want that same functionality on the site itself. This where we are going to create forms to do the same thing!
+This is start of section 3 and tackled some more of advanced concepts.
+
+So we know we can add items and create orders in the admin page but we want that same functionality on the site itself. This where we are going to create forms to do the same thing!
 
 ## Functionality
 
