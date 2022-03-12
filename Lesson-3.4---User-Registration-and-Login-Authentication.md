@@ -1,4 +1,4 @@
-## Register and Login Pages
+Now we come to the section where we can register users and check for authentication.
 
 1. In `views.py` add:
 
