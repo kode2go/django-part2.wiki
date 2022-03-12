@@ -91,9 +91,12 @@ urlpatterns = [
     
 ]
 ```
-![image](https://user-images.githubusercontent.com/63326895/127395148-322ef30d-8b25-44b4-838a-05804a1de537.png)
 
-Now to test it all works, let us click on `View` for `Jack Frost`, you should then see:
+Now to test it all works, let us click on `View` for `Jack Frost`,
+
+![image](https://user-images.githubusercontent.com/29664888/158024910-25534fe3-cb73-4ad8-85fc-6314ebeae4d0.png)
+
+And then you should then see:
 
 ![image](https://user-images.githubusercontent.com/29664888/158024787-0023d7f1-1e4c-4ae8-b68b-0e38b2ddb880.png)
 
@@ -104,7 +107,7 @@ Then you click on place order and you should see:
 Notice, the customer name is already filled in.
 
 
-5. To get multiple forms add the following import to `views.py`:
+5. Now what happens if we want to add multiple products, not just a single one at a time. To get multiple forms add the following import to `views.py`:
 
 ```python
 from django.forms import inlineformset_factory
