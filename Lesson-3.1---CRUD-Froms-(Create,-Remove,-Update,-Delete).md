@@ -195,13 +195,6 @@ def deleteOrder(request, pk):
 
 Note, that `order.delete()` is a Django command we could have done in the Django shell terminal too.
 
-15. In models.py add the following to the `Order` class:
-
-```python
-    def __str__(self):
-        return self.product.name
-```
-
 16. In `urls.py` add the following:
 
 ```python
@@ -215,7 +208,9 @@ path('delete_order/<str:pk>/', views.deleteOrder, name='deleteOrder'),
 ```
 Note that order.id comes from the `for` loop and is an input into `deleteOrder`.
 
-You should see the following if you click on the `Delete` button:
+You should see the following if you click on the `Delete` button for dishes:
+
+![image](https://user-images.githubusercontent.com/29664888/158023214-5fb5d565-a36f-4ab9-bbab-81006025530f.png)
 
 ![image](https://user-images.githubusercontent.com/63326895/127310265-dca528c3-b39c-4735-925f-faa38f7d8cc5.png)
 
@@ -225,6 +220,19 @@ You should see the following if you click on the `Delete` button:
 <td><a class="btn btn-sm btn-info" href="{% url 'updateOrder' order.id %}">Update</a></td>
 <td><a class="btn btn-sm btn-danger" href="{% url 'deleteOrder' order.id %}">Delete</a></td>
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158023265-529eb069-ec7e-4dad-af06-df6bdc8b75b5.png)
+
+19. You may have noticed when you try to delete an order that you don't actually see the order name but `Order Object (1)` for example.
+We actually want to see the name of the product. So in `views.py` add the following at the end of `class Order(models.Model):`
+
+```python
+    def __str__(self):
+        return self.product.name
+```
+
+![image](https://user-images.githubusercontent.com/29664888/158023416-b153b8c4-1a02-4818-b173-4e472f7d293a.png)
+
 
 ## CSS and Styling
 
