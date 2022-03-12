@@ -66,9 +66,6 @@ class OrderForm(ModelForm):
 		fields = '__all__'
 ```
 
-![image](https://user-images.githubusercontent.com/29664888/158021975-5cf97033-f48c-4e37-8087-80335c15f5a1.png)
-
-
 7. In views.py add the import: `from .forms import OrderForm` and add `redirect` next to `import render`:
 
 ![image](https://user-images.githubusercontent.com/29664888/158022329-bcb1427f-754c-477f-8c75-739d129797de.png)
