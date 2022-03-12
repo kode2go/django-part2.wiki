@@ -38,11 +38,17 @@ def createOrder(request):
 ```python
 path('create_order/', views.createOrder, name='createOrder'),
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158022002-31f856b2-d168-479e-9636-0548f1d2a780.png)
+
+
 4. In `dashboard.html` update the `Create Order` button to:
 
 ```html
 <a class="btn btn-primary  btn-sm btn-block" href="{% url 'createOrder' %}">Create Order</a>
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158022023-417771cf-fea9-49f0-b40f-a85a4d77205c.png)
 
 5. Run your server and check that the `Create Order` button works. 
 ![image](https://user-images.githubusercontent.com/63326895/127293041-a6c5fba7-1f45-4a6a-99a0-b87d20b8d9e0.png)
@@ -58,6 +64,9 @@ class OrderForm(ModelForm):
 		model = Order
 		fields = '__all__'
 ```
+
+![image](https://user-images.githubusercontent.com/29664888/158021975-5cf97033-f48c-4e37-8087-80335c15f5a1.png)
+
 
 7. In views.py add the import: `from .forms import OrderForm` and then update `createOrder`:
 
@@ -78,6 +87,10 @@ def createOrder(request):
     context = {'form':form}
     return render(request,'accounts/order_form.html',context)
 ```
+
+And also now update `order_form.html` by adding the template tag `{{form}}` just below `<form action="" method="POST">`:
+
+![image](https://user-images.githubusercontent.com/29664888/158021954-9a10a971-a068-457f-828a-ca6bd40c9119.png)
 
 8. Refresh your page and you should see:
 
