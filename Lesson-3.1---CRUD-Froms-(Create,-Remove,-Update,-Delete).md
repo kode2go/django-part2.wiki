@@ -16,6 +16,8 @@ So we know we can add items and create orders in the admin page but we want that
 {% block content %}
 
 <form action="" method="POST">
+
+{% csrf_token %}
 	
 <input type="submit" name="Submit">
 
@@ -104,7 +106,11 @@ And also now update `order_form.html` by adding the template tag `{{form}}` just
 
 ![image](https://user-images.githubusercontent.com/29664888/158022276-d643dca1-5d5a-48b0-b1df-8c838d34e986.png)
 
-10. In `views.py` add `redirect` to import shortcuts and then create another function called `updateOrder`:
+You should see your `dashboard` status for `total orders` and `orders pending` updated. As well as the `order table`:
+
+![image](https://user-images.githubusercontent.com/29664888/158022516-641215ab-56a6-457a-aebe-a375cdec4bf5.png)
+
+10. Now we want to be able to update what we orders as well, so let us create another function called `updateOrder` at the end of `views.py`:
 
 ```python
 def updateOrder(request, pk):
@@ -122,7 +128,7 @@ def updateOrder(request, pk):
     return render(request,'accounts/order_form.html', context)
 ```
 
-11. In `urls.py` add a dynamic url:
+11. As you noticed we need to get which order we want to update so we need a dynamic url. So go to `urls.py` and add:
 
 ```python
 path('update_order/<str:pk>/', views.updateOrder, name='updateOrder'),
@@ -136,12 +142,22 @@ path('update_order/<str:pk>/', views.updateOrder, name='updateOrder'),
 
 This will automatically update the form which you can update.
 
-!!! WHERE IS `order.id` defined - it should have come from context via updateOrder but its not!!!
-I think it comes from `form = OrderForm(instance=order)` and `form` is passed as context to html...
-No its from the for loop, note order.id is an input into href - goes into `updateOrder`!!!
+So for example, let us update the first order:
 
+![image](https://user-images.githubusercontent.com/29664888/158022805-428de14a-8a67-4e88-b444-8f47b722f4c3.png)
 
-13. Create a html called `delete.html` with the following:
+And changing it to delivered:
+
+![image](https://user-images.githubusercontent.com/29664888/158022818-78509bf1-8f83-4b98-9d0e-ea72dcc0c16d.png)
+
+Now it has changed on the dashboard:
+
+![image](https://user-images.githubusercontent.com/29664888/158022839-b1d8778a-0581-4f0b-bf78-f0a398298b01.png)
+
+Note that `order.id` comes from the for-loop in the html. It is an input to the `updateOrder` function
+we defined in `views.py` as the `pk` argument in `def updateOrder(request, pk):`
+
+13. Lastly, we might want to delete an order. So Create a html called `delete.html` with the following:
 
 ```html
 {% extends 'accounts/main.html' %}
