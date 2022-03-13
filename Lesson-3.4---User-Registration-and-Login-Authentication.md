@@ -118,7 +118,7 @@ def registerPage(request):
     return render(request, 'accounts/register.html', context)
 ```
 
-9. We can just render out each field:
+9. Now in `register.html` we can just render out each field of the form:
 
 ```html
 <h3>Register</h3>
@@ -172,7 +172,7 @@ from django.contrib import messages
 
 14. Then update the `registerPage` function in `views.py`:
 
-Note you do not need to put messages into context
+* Note you do not need to put messages into context *
 
 ```python
 def registerPage(request):
@@ -190,34 +190,39 @@ def registerPage(request):
     return render(request, 'accounts/register.html', context)
 ```
 
-15. In `login.html` show the messages which are automatically available
+15. In `login.html`, update the page with:
 ```html
-				</div>
+<form method="POST" action="">
+    {% csrf_token %}
+    <p>
+        <input type="text" name="username" placeholder="Username..." >
+    </p>
+    
+    <p>				
+        <input type="password" name="password" placeholder="Password..." >
+    </p>
 
-				{% for message in messages %}
-					<p id="messages">{{message}}</p>
-				{% endfor %}
+    <p>						
+        <input class="btn login_btn" type="submit" value="Login">
+    </p>
+
+</form>
+
+</div>
+
+{% for message in messages %}
+    <p id="messages">{{message}}</p>
+{% endfor %}
 		
-				<div class="mt-4">
-					<div class="d-flex justify-content-center links">
-						Don't have an account? <a href="{% url 'register' %}" class="ml-2">Sign Up</a>
-					</div>
+<div class="mt-4">
+	<div class="d-flex justify-content-center links">
+	       Don't have an account? <a href="{% url 'register' %}" class="ml-2">Sign Up</a>
+        </div>
 			
-				</div>
+</div>
 ```
-
 
 ***
-
-## Login Authentication
-1. In `login.html` add `csrf_token`:
-
-```html
-<div class="d-flex justify-content-center form_container">
-					<form method="POST" action="">
-						{% csrf_token %}
-						<div class="input-group mb-3">
-```
 
 2. In `views.py` add import:
 ```python
