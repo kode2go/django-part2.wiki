@@ -241,3 +241,7 @@ So you try to delete an order you should see this now:
 
 ![image](https://user-images.githubusercontent.com/29664888/158024431-ebe01258-32c6-43d9-a7cc-a2a0a4bf01f6.png)
 
+Lastly, in your admin page you should also say all the orders are displayed with the product name:
+
+![image](https://user-images.githubusercontent.com/29664888/158047557-829e0d08-ebc5-4bda-b1bf-ffb31509ad3d.png)
+
