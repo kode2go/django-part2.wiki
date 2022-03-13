@@ -98,5 +98,9 @@ A Web stack is the collection of software required for Web development. At a min
 
 **Note, we are not covering HTML in this course so refer to these notes to give you an introduction into HTML: https://www.w3schools.com/html/ it should take about 2 hours or less to go through to understand the fundamentals. Just do the section on `HTML Tutorial`. **
 
+# Course Overview
+
+This is a hands on course where you will need to follow the lessons and try the code yourself. Practically you will be working with two programs, your code editor and your console to run your server. This course uses `Spyder` as the code editor and the Windows command line as the console. You will be moving between these two programs all the time. We use `Spyder` as it has a well defined file structure as you will be jumping between different files all the time.
+
 Great let us begin with the first lesson:
 [Lesson 2.1](https://github.com/kode2go/django-part2/wiki/Lesson-2.1---Environment-Setup)
