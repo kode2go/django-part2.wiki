@@ -372,6 +372,11 @@ def loginPage(request):
         return render(request, 'accounts/login.html', context)
 ```
 
+It is quite useful to always check the changes to your site on the `admin` dashboard. As you can see I have added a few users:
+
+![image](https://user-images.githubusercontent.com/29664888/158047507-871b3d9d-a39f-47ce-992b-4ea77c6be6db.png)
+
+
 ***
 
 Great, we have covered a lot of content. Your website is starting to feel like a proper site!
