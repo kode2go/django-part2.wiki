@@ -254,10 +254,6 @@ def loginPage(request):
     return render(request, 'accounts/login.html', context)
 ```
 
-Go to the url `http://127.0.0.1:8000/accounts/login/` to see:
-
-![image](https://user-images.githubusercontent.com/29664888/158045828-ec05b230-d35b-4993-83eb-00a286f4eebb.png)
-
 4. Now let us add logout in `views.py` add under `loginUser`:
 
 ```python
