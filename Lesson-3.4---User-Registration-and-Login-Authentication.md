@@ -371,3 +371,8 @@ def loginPage(request):
         context = {}
         return render(request, 'accounts/login.html', context)
 ```
+
+***
+
+Great, we have covered a lot of content. Your website is starting to feel like a proper site!
+Let us move on to the next [lesson](https://github.com/kode2go/django-part2/wiki/Lesson-3.5---User-Permissions-and-Authentication)
