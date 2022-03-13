@@ -1,4 +1,6 @@
-1. Create a `user.html` page with and add to `urls.py`:
+Now we want to take things one step further as we don't want users the same permissions as admin so we want to restrict their view.
+
+1. Create a `user.html` page with:
 
 ```html
 {%  extends 'accounts/main.html' %}
@@ -11,7 +13,6 @@
 			<table class="table table-sm">
 				<tr>
 					<th>Product</th>
-					<th>Note</th>
 					<th>Date Orderd</th>
 					<th>Status</th>
 
@@ -21,8 +22,6 @@
 				<tr>
 
 					<td>{{order.product}}</td> 
-					<!-- or order.product.name -->
-					<td>{{order.note}}</td> 
 					<td>{{order.date_created}}</td> 
 					<td>{{order.status}}</td>
 
@@ -40,19 +39,18 @@
 {% endblock content %}
 ```
 
-```python
-path('user/', views.userPage, name='user-page'),
-```
 
-2. Add user 1-1 field in `models.py`:
+2. Add `user` import and a 1-1 field in `Customer` class in `models.py`:
 
 ```python
 from django.db import models
 from django.contrib import admin
+# user import
 from django.contrib.auth.models import User
 
 # Create your models here.
 class Customer(models.Model):
+    # user field
     user = models.OneToOneField(User,null=True,on_delete=models.CASCADE)
     name = models.CharField(max_length=200, null=True)
     phone = models.CharField(max_length=200, null=True)
@@ -294,6 +292,11 @@ def deleteOrder(request, pk):
     context = {'item':order}
     return render(request, 'accounts/delete.html',context)
 
+```
+
+
+```python
+path('user/', views.userPage, name='user-page'),
 ```
 
 4. Restrict `navbar.html`:
