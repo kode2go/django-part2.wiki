@@ -163,6 +163,10 @@ def registerPage(request):
 </form>
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/158045911-0fa1aef8-cd20-4a43-ac15-4cfccde1353d.png)
+
+![image](https://user-images.githubusercontent.com/29664888/158045924-f9f11434-dcce-4a52-8f7a-f717bd1d7de5.png)
+
 
 13. Let us show a flash message (one-time message to template), in `views.py` add this import:
 
@@ -208,21 +212,19 @@ def registerPage(request):
 
 </form>
 
-</div>
 
-{% for message in messages %}
-    <p id="messages">{{message}}</p>
-{% endfor %}
+<div>
+    {% for message in messages %}
+        <p id="messages">{{message}}</p>
+    {% endfor %}
 		
-<div class="mt-4">
-	<div class="d-flex justify-content-center links">
-	       Don't have an account? <a href="{% url 'register' %}" class="ml-2">Sign Up</a>
-        </div>
-			
+    Don't have an account? <a href="{% url 'register' %}" class="ml-2">Sign Up</a>	
 </div>
 ```
 
 ***
+
+![image](https://user-images.githubusercontent.com/29664888/158045931-dfd94392-9f17-4411-a08d-70395c721bf7.png)
 
 2. In `views.py` add import:
 ```python
@@ -252,6 +254,9 @@ def loginPage(request):
     return render(request, 'accounts/login.html', context)
 ```
 
+Go to the url `http://127.0.0.1:8000/accounts/login/` to see:
+
+![image](https://user-images.githubusercontent.com/29664888/158045828-ec05b230-d35b-4993-83eb-00a286f4eebb.png)
 
 4. Now let us add logout in `views.py` add under `loginUser`:
 
@@ -268,24 +273,13 @@ def logoutUser(request):
 path('logout/', views.logoutUser, name='logout'),
 ```
 
-6. In `navbar.html` add username and logout feature:
-
-Note you do not need to send `{{request.user}}` to html its automatically avaialble 
+6. In `navbar.html` add username and logout feature at the end of the code:
 
 ```html
-
-<style>
-  .hello-msg{
-font-size: 18px;
-color: #fff;
-margin-right: 20px;
-
-  }
-
-</style>
+{% load static %}
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <a class="navbar-brand" href="#">Navbar</a>
+   <img src="{% static 'images/logo.png' %}">
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
@@ -299,15 +293,13 @@ margin-right: 20px;
       </li>
     </ul>
   </div>
-
-  <span class="hello-msg">Hello, {{request.user}} </span>
-  <span ><a class="hello-msg" href="{% url 'logout' %}">Logout</a></span>
+    <span style="color:white" >| Hello, {{request.user}} | </span>
+    <span ><a href="{% url 'logout' %}">| Logout |</a></span>
 </nav>
-
 
 ```
 
-![image](https://user-images.githubusercontent.com/63326895/127480925-b7f1889a-c7c1-48c1-ad47-b28dc3bb0fdc.png)
+![image](https://user-images.githubusercontent.com/29664888/158045809-f55759f5-1d38-4310-ba65-b1d206adcd00.png)
 
 7. Let us restrict users, this is usually done via middleware, we will do this manually. In `views.py` add:
 
