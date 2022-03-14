@@ -100,6 +100,24 @@ urlpatterns = [
 
 7. Create a `static` folder in the same directory as `manage.py`
 
-8. Download these files and copy past it into the `static` folder;
+8. Download and extract this [folder](https://github.com/kode2go/django-part2/blob/main/templates/fruitstore/assets.zip) and copy and paste the folder `assets` into the `static` folder.
+
+9. In the `store` app folder, create another folder called `templates`. 
+
+10. Download and extract this [folder](https://github.com/kode2go/django-part2/blob/main/templates/fruitstore/store.zip) and copy and paste the folder `store` in into the `store/templates/` folder.
+
+11. Run your server and you should see this in your browser when you go to the url `http://127.0.0.1:8000/`:
+
+![image](https://user-images.githubusercontent.com/29664888/158123425-535ecb77-7d0d-48ef-af78-57ccbf7e9d53.png)
+
+Explore the website. Not all the links have been created yet, so only the following menu items can be selected without giving an error:
+
+![image](https://user-images.githubusercontent.com/29664888/158123692-bc379778-376b-43e9-84d1-eacfaf807bac.png)
+
+You can also add items to your cart:
+
+![image](https://user-images.githubusercontent.com/29664888/158123751-ee189834-8c38-44cc-b1ef-4a092084fc8e.png)
+
+Enjoy!
 
 
