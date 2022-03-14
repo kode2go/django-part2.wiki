@@ -7,10 +7,11 @@ First install django restframework:
 Then in your `settings.py` file add it to your installed apps as `'rest_framework',`
 
 Next create a new app called `api` and create the following files in it:
-`__init__.py`
-`serializers.py`
-`urls`.py`
-`views.py`
+
+- `__init__.py`
+- `serializers.py`
+- `urls.py`
+- `views.py`
 
 Create another app called `base` that will be used with `api`.
 
