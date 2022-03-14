@@ -1,5 +1,9 @@
 Now you must have seen that our site we created from lesson 2, is very basic. And we actually want something that looks like this:
 
+![image](https://user-images.githubusercontent.com/29664888/158123425-535ecb77-7d0d-48ef-af78-57ccbf7e9d53.png)
+
+Here is the link to a live template of the site:
+
 https://technext.github.io/fruitkha/index.html
 
 So this site is a free template website that is only made up of HTML, CSS, JS and images. It is not actually a site that works, we need Django to do that for us. This is what you will do in the real world, you won't be designing the HTML pages from scratch you will most likely use a template. So in this lesson we are going to focus on how to integrate this template into our Django project.
