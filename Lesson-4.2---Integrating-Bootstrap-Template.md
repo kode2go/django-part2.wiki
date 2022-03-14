@@ -131,7 +131,7 @@ The original HTML bootstrap template can be found here [here](https://themewagon
 
 to:
 
-![image](https://user-images.githubusercontent.com/29664888/158125037-c8ee27e6-b095-49f3-ab90-3c4db5e840c0.png)
+![image](https://user-images.githubusercontent.com/29664888/158125408-94b1c796-8383-4984-8604-e72123ac2ddb.png)
 
 
 
