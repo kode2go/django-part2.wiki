@@ -6,7 +6,7 @@ So this site is a free template website that is only made up of HTML, CSS, JS an
 
 So we are going to follow the same steps as in Lesson 2.1 and 2.2, just with a few changes:
 
-## Let's get started!
+## Building your first e-commerce site
 
 1. Create a new Django project called `fruitstore`:
 
@@ -119,5 +119,22 @@ You can also add items to your cart:
 ![image](https://user-images.githubusercontent.com/29664888/158123751-ee189834-8c38-44cc-b1ef-4a092084fc8e.png)
 
 Enjoy!
+
+The full working project can be found here:
+https://github.com/kode2go/django-part2/blob/main/fruitstore_4.2.zip
+
+## Side note
+
+The original HTML bootstrap template can be found here [here](https://themewagon.com/themes/free-html5-bootstrap-4-ecommerce-website-template-frutika/) . Only three of the HTML pages were used to simplify the project, you may add the rest if you need to. Also the links to the static files needed to be updated with the Django file structure. So for example a short snippet of what changed in the HTML files were the css, JS and image links and were updated from:
+
+![image](https://user-images.githubusercontent.com/29664888/158124880-94869207-e5de-4e72-9c6e-30c1ed0b7401.png)
+
+to:
+
+![image](https://user-images.githubusercontent.com/29664888/158125037-c8ee27e6-b095-49f3-ab90-3c4db5e840c0.png)
+
+
+
+
 
 
