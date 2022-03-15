@@ -9,12 +9,20 @@ I am assuming you know how to setup a vm of ubuntu. We will use vmware and an ub
 ## Basic Update and Install Required Files:
 
 ```
-    sudo apt-get update
-    sudo apt-get install python3-pip python3-dev libpq-dev postgresql postgresql-contrib nginx
+    sudo apt update
+```
 
+```
+    sudo apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib nginx curl
 ```
 
 ## Create the PostgreSQL Database and User
+
+In this step, you’ll create a database and database user for your Django application with PostgreSQL, also known as `Postgres.`
+
+By default, Postgres uses an authentication scheme called peer authentication for local connections. This means that if the user’s operating system username matches a valid Postgres username, that user can login with no further authentication.
+
+During the Postgres installation, an operating system user named postgres was created to correspond to the postgres PostgreSQL administrative user. You need to use this user to perform administrative tasks. Log in to an interactive Postgres session by using sudo and pass in the username with the -u option:
 
 ```
 sudo -u postgres psql
@@ -22,16 +30,55 @@ sudo -u postgres psql
 
 In the shell:
 
-```
-CREATE DATABASE myproject;
-CREATE USER myprojectuser WITH PASSWORD 'password';
-ALTER ROLE myprojectuser SET client_encoding TO 'utf8';
-ALTER ROLE myprojectuser SET default_transaction_isolation TO 'read committed';
-ALTER ROLE myprojectuser SET timezone TO 'UTC';
-GRANT ALL PRIVILEGES ON DATABASE myproject TO myprojectuser;
-\q
+![image](https://user-images.githubusercontent.com/29664888/158419713-b049805a-8e77-457c-a26b-da1418f21e1c.png)
+
+You’ll receive a PostgreSQL prompt where you can set up your requirements. First, create a database for your project. 
+Every Postgres statement must end with a semicolon. Make sure that your command ends with one if you are experiencing issues.
 
 ```
+CREATE DATABASE myproject;
+```
+
+Next, create a database user for your project and select a secure password:
+```
+CREATE USER myprojectuser WITH PASSWORD 'password';
+```
+
+After, modify a few of the connection parameters for the user you created. This will speed up database operations so that the correct values do not have to be queried and set each time a connection is established.
+
+Set the default encoding to UTF-8, which Django expects:
+
+```
+ALTER ROLE myprojectuser SET client_encoding TO 'utf8';
+```
+
+Then set the default transaction isolation scheme to read committed to block reads from uncommitted transactions:
+
+```
+ALTER ROLE myprojectuser SET default_transaction_isolation TO 'read committed';
+```
+
+Since your Django projects will be set to use UTC by default, set the relevant timezone:
+
+```
+ALTER ROLE myprojectuser SET timezone TO 'UTC';
+```
+
+These are all recommendations from the Django project.
+
+Now give your new user access to administer your new database:
+
+```
+GRANT ALL PRIVILEGES ON DATABASE myproject TO myprojectuser;
+```
+
+When you are finished, exit out of the PostgreSQL prompt by running the following:
+
+```
+\q
+```
+
+Postgres is now successfully set up so that Django can connect to and manage its database information.
 
 ## Create a Python Virtual Environment for your Project
 
