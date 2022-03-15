@@ -9,13 +9,13 @@ I am assuming you know how to setup a vm of ubuntu. We will use vmware and an ub
 ## Basic Update and Install Required Files:
 
 ```
-    sudo apt update
+sudo apt update
 ```
 
 Install required files:
 
 ```
-    sudo apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib nginx curl
+sudo apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib nginx curl
 ```
 
 ## Create the PostgreSQL Database and User
@@ -156,15 +156,25 @@ The next thing to do with your newly created project files is adjust the setting
 nano ~/myproject/myproject/settings.py
 ```
 
-Update:
+Start by locating the ALLOWED_HOSTS directive. This defines a list of the server’s addresses or domain names that may be used to connect to the Django instance. Any incoming requests with a Host header not on this list will raise an exception. Django requires that you set this to prevent a certain class of security vulnerability.
+
+In the square brackets, list the IP addresses or domain names that are associated with your Django server. Each item should be listed in quotations with entries separated by a comma. If you prefer requests for an entire domain and any subdomains, prepend a period to the beginning of the entry. In the following snippet, there are a few commented out examples used to demonstrate:
+
+Update to :
 ```
-...
-ALLOWED_HOSTS = ['your_server_domain_or_IP', 'second_domain_or_IP', . . .]
-...
 
+#ALLOWED_HOSTS = ['your_server_domain_or_IP', 'second_domain_or_IP', . . .]
+ALLOWED_HOSTS = ['localhost','127.0.0.1']
 
-. . .
+```
 
+![image](https://user-images.githubusercontent.com/29664888/158422281-f15f64d0-fab4-4163-9b27-10e9d1211da8.png)
+
+Next, find the section that configures database access. It will start with DATABASES. The configuration in the file is for a SQLite database. Since you already created a PostgreSQL database for your project, you’ll need to adjust these settings.
+
+Update the settings with your PostgreSQL database information. Then tell Django to use the psycopg2 adaptor you installed with pip. You also need to provide the database name, the username of the database user you just created, the database user’s password, and specify that the database can be found on the local computer. You can leave the PORT setting as an empty string:
+
+```
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
@@ -176,25 +186,62 @@ DATABASES = {
     }
 }
 
-. . .
 
-. . .
+```
 
+![image](https://user-images.githubusercontent.com/29664888/158422615-2b3df913-fd19-43a4-8b2d-ad6f52be19a8.png)
+
+Next, go toward the end of the file and add a setting indicating where the static files should be placed. This is necessary so that Nginx can handle requests for these items. The following line tells Django to place them in a directory called static in the base project directory:
+
+```
 STATIC_URL = '/static/'
+import os
 STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 ```
 
+![image](https://user-images.githubusercontent.com/29664888/158422885-98f629e8-0d3b-4328-9fc4-d41e16b42c0e.png)
+
+Save and close the file when you are finished. If you’re using nano, you can do this by pressing CTRL + X then Y and ENTER.
+
+
 ### Complete Initial Project Setup
+
+The next step will be migrating the initial database schema to your PostgreSQL database using the following management script:
 
 ```
 ~/myproject/manage.py makemigrations
+```
+
+```
 ~/myproject/manage.py migrate
+```
+
+Create an administrative user for the project:
+
+```
 ~/myproject/manage.py createsuperuser
+```
+
+You will have to select a username, provide an email address, and choose then confirm a password.
+
+Collect all of the static content into the directory location you configured by running the following:
+
+```
 ~/myproject/manage.py collectstatic
+```
+
+The static files will then be placed in a directory called static within your project directory.
+
+If you followed the initial server setup guide, you should have a UFW firewall protecting your server. In order to test the development server, you’ll have to allow access to the port you’ll be using. In this case, create an exception for port 8000:
+
+```
 sudo ufw allow 8000
+```
+
+Finally, test your project by starting up the Django development server with the following command:
+
+```
 ~/myproject/manage.py runserver 0.0.0.0:8000
-
-
 ```
 
 Then go to `http://server_domain_or_IP:8000`
