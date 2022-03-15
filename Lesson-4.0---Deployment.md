@@ -12,6 +12,8 @@ I am assuming you know how to setup a vm of ubuntu. We will use vmware and an ub
     sudo apt update
 ```
 
+Install required files:
+
 ```
     sudo apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib nginx curl
 ```
@@ -240,4 +242,4 @@ https://www.tek-tools.com/cloud/best-practices-and-tips-for-django-logging
 
 
 
-Ref: https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-16-04
+https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04
