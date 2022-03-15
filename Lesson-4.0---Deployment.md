@@ -84,21 +84,75 @@ Postgres is now successfully set up so that Django can connect to and manage its
 
 ## Create a Python Virtual Environment for your Project
 
-```
-sudo -H pip3 install --upgrade pip
-sudo -H pip3 install virtualenv
-mkdir ~/myproject
-cd ~/myproject
-virtualenv myprojectenv
-source myprojectenv/bin/activate
-pip install django gunicorn psycopg2
+Now that you have your database, you can begin getting the rest of your project requirements ready. This entails installing your Python requirements within a virtual environment for more efficient management. Installing Django into a virtual environment specific to your project will allow your projects and their requirements to be handled separately.
+
+To do this, you’ll need access to the virtualenv command. Start by installing this with pip.
+
+If you’re using Python 3, upgrade pip:
 
 ```
+sudo -H pip3 install --upgrade pip
+```
+
+Then install the package:
+
+```
+sudo -H pip3 install virtualenv
+```
+
+With virtualenv installed, you can begin forming your project. First create the directory where you can keep your project files. Here we’ll name it myproject, feel free to name it whatever you prefer:
+
+```
+mkdir ~/myproject
+```
+
+Move to the directory:
+
+```
+cd ~/myproject
+```
+
+Within the project directory, create a Python virtual environment:
+
+```
+virtualenv myprojectenv
+```
+
+This will create a directory called myprojectenv within your myproject directory. Inside, it will install a local version of Python and a local version of pip. You can use this to install and configure an isolated Python environment for your project.
+But before installing your project’s Python requirements, you need to activate the virtual environment:
+
+```
+source myprojectenv/bin/activate
+```
+Your prompt should change to indicate that you are now operating within a Python virtual environment.
+
+Note: When the virtual environment is activated (when your prompt has (myprojectenv) preceding it), use pip instead of pip3, even if you are using Python 3. The virtual environment’s copy of the tool is always named pip, regardless of the Python version.
+
+With your virtual environment active, install Django, Gunicorn, and the psycopg2 PostgreSQL adaptor with the local instance of pip:
+
+```
+pip install django gunicorn psycopg2
+```
+
+Now you have all of the software needed to start a Django project.
 
 ## Create and Configure a New Django Project
 
+With your Python components installed, now you can create the actual Django project files. Since you already have a project directory, tell Django to install the files here. It will create a second level directory with the actual code, which is normal, and place a management script in this directory. This is important because you’re defining the directory explicitly instead of allowing Django to make decisions relative to your current directory:
+
 ```
 django-admin.py startproject myproject ~/myproject
+```
+
+At this point, your project directory (~/myprojectdir in this case) will have the following content:
+
+* ~/myproject/manage.py: A Django project management script.
+* ~/myproject/myproject/: The Django project package. This will contain the __init__.py, settings.py, urls.py, and wsgi.py files.
+* ~/myproject/myprojectenv/: The virtual environment directory you created earlier.
+
+The next thing to do with your newly created project files is adjust the settings. Open the settings file in your preferred text editor. Here we’ll use nano:
+
+```
 nano ~/myproject/myproject/settings.py
 ```
 
