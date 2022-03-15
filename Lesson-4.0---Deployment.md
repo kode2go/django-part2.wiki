@@ -4,7 +4,7 @@ This section will cover various ways to deploy a Django website. Up to this poin
 
 # Deploy to Local Ubuntu VM
 
-I am assuming you know how to setup a vm of ubunut. We will use vmware and an ubuntu machine. Open a terminal and do the following:
+I am assuming you know how to setup a vm of ubuntu. We will use vmware and an ubuntu machine. Open a terminal and do the following:
 
 ## Basic Update and Install Required Files:
 
