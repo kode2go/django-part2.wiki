@@ -246,21 +246,85 @@ Finally, test your project by starting up the Django development server with the
 
 Then go to `http://server_domain_or_IP:8000`
 
+### Side Note
+
+Note if you are already running `Nginx`, check for running:
+
+```
+systemctl status nginx
+```
+
+Then stop it:
+
+```
+sudo systemctl stop nginx
+```
+
+And then add to allowed hosts
+
+```
+ALLOWED_HOSTS = ['localhost','127.0.0.1','0.0.0.0']
+```
+
+And then you run the server with
+
+```
+python manage.py
+```
+
+Or
+
+```
+python manage.py 0.0.0.0:8000
+```
+
+But in your browser it can only be: `0.0.0.0:8000`
+
+![image](https://user-images.githubusercontent.com/29664888/158511856-88bdcd76-352d-4546-86a9-6ebeb8fee09b.png)
+
 ### Testing Gunicorn’s Ability to Serve the Project
+
+Before leaving your virtual environment, test Gunicorn to make sure that it can serve the application. Gunicorn replaces WSGI. Now first move into your project directory:
 
 ```
 cd ~/myproject
-gunicorn --bind 0.0.0.0:8000 myproject.wsgi
-deactivate
+```
 
+Then run gunicorn to load the project’s WSGI module:
+
+```
+gunicorn --bind 0.0.0.0:8000 myproject.wsgi
+```
+
+This will start Gunicorn on the same interface that the Django development server was running on. You can go back and test the application again.
+
+Note: The administrative interface will not have any of the styling applied since Gunicorn does not know how to find the static CSS content responsible for this.
+
+To recap, you passed Gunicorn a module by specifying the relative directory path to Django’s wsgi.py file, which is the entry point to your application, using Python’s module syntax. Gunicorn serves as an interface to your application, translating client requests from HTTP to Python calls that your application can process. Inside of this file, a function called application was defined, which is used to communicate with the application. If you’re interested, you can learn more about the WSGI specification.
+
+When you are finished testing, press CTRL + C in the terminal window to stop Gunicorn.
+
+Now stop the virtual environment as well with:
+
+```
+deactivate
 ```
 
 ## Create a Gunicorn systemd Service File
 
+Now that you’ve tested that Gunicorn can interact with your Django application, you should implement a more robust way of starting and stopping the application server. To accomplish this, you’ll create systemd service and socket files.
+
+The Gunicorn socket will be created at boot and will listen for connections. When a connection occurs, systemd will automatically start the Gunicorn process to handle the connection.
+
+Start by creating and opening a systemd socket file for Gunicorn with sudo privileges in your preferred text editor:
+
 ```
 sudo nano /etc/systemd/system/gunicorn.service
+```
 
-...
+Inside, create a [Unit] section to describe the socket, a [Socket] section to define the socket location, and an [Install] section to make sure the socket is created at the right time.
+
+```
 [Unit]
 Description=gunicorn daemon
 After=network.target
@@ -277,27 +341,127 @@ WantedBy=multi-user.target
 
 ```
 
-Then
+Save and close the file when you are finished.
+
+Next, create and open a systemd service file for Gunicorn with sudo privileges in your preferred text editor. The service filename should match the socket filename with the exception of the extension:
+
+```
+sudo nano /etc/systemd/system/gunicorn.service
+```
+
+Start with the [Unit] section, which is used to specify metadata and dependencies. Add a description of your service here and tell the init system to only start this service after the networking target has been reached. Because your service relies on the socket from the socket file, you need to include a Requires directive to indicate that relationship.
+
+Next, add a [Service] section and specify the user and group that you want the process to run under. Provide your regular user account ownership of the process since it owns all of the relevant files. Then give group ownership to the www-data group so that Nginx can communicate with Gunicorn.
+
+Afterward, map out the working directory and specify the command to run to start the service. In this case, specify the full path to the Gunicorn executable, which is installed within your virtual environment. Then bind the process to the Unix socket you created within the /run directory so that the process can communicate with Nginx. Log all data to standard output so that the journald process can collect the Gunicorn logs. You can also specify any optional Gunicorn tweaks here. For our example, we specified 3 worker processes.
+
+Finally, add an [Install] section. This will tell systemd what to link this service to if you enable it to start at boot. You want this service to start when the regular multi-user system is up and running:
+
+```
+[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+User=sammy
+Group=www-data
+WorkingDirectory=/home/sammy/myprojectdir
+ExecStart=/home/sammy/myprojectdir/myprojectenv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/run/gunicorn.sock \
+          myproject.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+
+With that, your systemd service file is complete. Save and close the file now.
+
+Next, start the Gunicorn socket. This will create the socket file at /run/gunicorn.sock now and at boot:
 
 ```
 sudo systemctl start gunicorn
-sudo systemctl enable gunicorn
+```
+Then enable it so that when a connection is made to that socket, systemd will automatically start the gunicorn.service to handle it:
 
 ```
+sudo systemctl enable gunicorn
+```
 
-### Check for the Gunicorn Socket File
+You can confirm that the operation was successful by checking for the socket file, see the next section.
+
+## Check for the Gunicorn Socket File
+
+Check the status of the process to find out whether it was able to start:
+
+```
+sudo systemctl status gunicorn.socket
+```
+
+Next, check for the existence of the gunicorn.sock file within the /run directory:
+
+```
+file /run/gunicorn.sock
+```
+
+If the systemctl status command indicates that an error occurred or if you do not find the gunicorn.sock file in the directory, it’s an indication that the Gunicorn socket was not created correctly. Check the Gunicorn socket’s logs by running the following:
+
+```
+sudo journalctl -u gunicorn.socket
+```
+
+Check your /etc/systemd/system/gunicorn.socket file to fix any problems before continuing.
+
+## Testing Socket Activation
+
+If you only started the gunicorn.socket unit, the gunicorn.service will not be active yet since the socket has not received any connections. Check the status:
 
 ```
 sudo systemctl status gunicorn
-ls /home/sammy/myproject
-sudo journalctl -u gunicorn
-sudo systemctl daemon-reload
-sudo systemctl restart gunicorn
+```
 
+To test the socket activation mechanism, send a connection to the socket through curl:
+
+```
+curl --unix-socket /run/gunicorn.sock localhost
+```
+
+You should receive the HTML output from your application in the terminal. This confirms that Gunicorn was started and able to serve your Django application. You can verify that the Gunicorn service is running by checking the status again:
+
+```
+You should receive the HTML output from your application in the terminal. This confirms that Gunicorn was started and able to serve your Django application. You can verify that the Gunicorn service is running by checking the status again.
+```
+
+If the output from curl or the output of systemctl status indicates that a problem occurred, check the logs for additional details:
+
+```
+sudo journalctl -u gunicorn
 
 ```
 
+Check your /etc/systemd/system/gunicorn.service file for problems. If you make changes to the /etc/systemd/system/gunicorn.service file, reload the daemon to reread the service definition:
+
+```
+sudo systemctl daemon-reload
+
+```
+
+Then restart the Gunicorn process:
+
+```
+sudo systemctl restart gunicorn
+
+```
+
+If any issues such as these occur, troubleshoot them before continuing.
+
 ## Configure Nginx to Proxy Pass to Gunicorn
+
+Now that Gunicorn is set up, next you’ll configure Nginx to pass traffic to the process.
+
+Start by creating and opening a new server block in Nginx’s sites-available directory:
 
 ```
 sudo nano /etc/nginx/sites-available/myproject
