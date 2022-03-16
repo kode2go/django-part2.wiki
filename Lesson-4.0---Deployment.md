@@ -466,8 +466,15 @@ Start by creating and opening a new server block in Nginx’s sites-available di
 ```
 sudo nano /etc/nginx/sites-available/myproject
 
+```
 
-...
+Inside, open up a new server block. Start by specifying that this block should listen on the normal port 80 and that it should respond to your server’s domain name or IP address.
+
+Next, instruct Nginx to ignore any problems with finding a favicon. Also, tell it where to find the static assets that you collected in your ~/myprojectdir/static directory. All of these files have a standard URI prefix of /static, so you can create a location block to match those requests.
+
+Finally, create a location / {} block to match all other requests. Inside of this location, include the standard proxy_params file from the Nginx installation and then pass the traffic directly to the Gunicorn socket:
+
+```
 server {
     listen 80;
     server_name server_domain_or_IP;
@@ -485,17 +492,44 @@ server {
 
 ```
 
-Then
+Save and close the file when you are finished. Now, you can enable the file by linking it to the sites-enabled directory:
 
 ```
 sudo ln -s /etc/nginx/sites-available/myproject /etc/nginx/sites-enabled
-sudo nginx -t
-sudo systemctl restart nginx
-sudo ufw delete allow 8000
-sudo ufw allow 'Nginx Full'
+```
 
+Test your Nginx configuration for syntax errors:
 
 ```
+sudo nginx -t
+```
+
+If no errors are reported, go ahead and restart Nginx:
+
+```
+sudo systemctl restart nginx
+```
+
+Since you no longer need access to the development server, adjust your firewall settings by removing the rule to open port 8000:
+
+* Note we are still using port 8000 on the development server so DO not do this, unless you are in a live production environment:
+
+```
+sudo ufw delete allow 8000
+```
+
+
+Then allow normal traffic on ports 80 and 443 — thereby allowing HTTP and HTTPS connections, respectively — with the following command:
+
+```
+sudo ufw allow 'Nginx Full'
+
+```
+
+You should now be able to go to your server’s domain or IP address to view your application. Go to `0.0.0.0:8000` in your browser:
+
+![image](https://user-images.githubusercontent.com/29664888/158517822-676231c3-b1d0-484e-afa9-a957063665e2.png)
+
 
 ## Deployment Tips
 
