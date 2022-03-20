@@ -45,9 +45,18 @@ So what can we do with this data, well let us have a look at the methods we can 
 So you can see we have a lot of options. We can access, updated, and delete the fields `name`, `email`, `phone`, and `date_created`. We can also `delete` objects or `save` ones if we create a new one or update one. We can go one further have a 
 look at more features with:
 
-`print(dir(Customer.objects))`
+```
+print(dir(Customer.objects))
+```
 
 ![image](https://user-images.githubusercontent.com/29664888/157676774-add7c8e3-54b1-4942-a045-5cb38eeeabda.png)
+
+You may not have objects defined. 
+Then go to `.models`:
+
+```
+print(dir(Customer.models))
+```
 
 We have more options now like get the `first`, `last` object or `order_by` ascending or descending and also a `filter` option.
 
