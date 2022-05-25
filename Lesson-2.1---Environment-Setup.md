@@ -93,7 +93,14 @@ Next, create the supersuer/admin by entering the following command and input the
 
 ![image](https://user-images.githubusercontent.com/29664888/157599991-54775abf-cbe9-4d11-9664-eae0bf72465b.png)
 
+## Run Multiple Local Django Servers
 
+Please note that runserver command is only meant to ease developing your site with Django. In development you can run development server like:
+
+```
+python manage.py runserver 127.0.0.1:8000
+python manage.py runserver 127.0.0.2:8001
+```
 ***
 
 That is all for this lesson you Django environment is now setup. On to the next lesson [Lesson 2.2](https://github.com/kode2go/django-part2/wiki/Lesson-2.2---Creating-Apps-and-Image-Setup)
