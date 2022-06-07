@@ -1,5 +1,7 @@
 # Crash Course on Class Based Views (CBV)
 
+See code repo: See code repo: https://github.com/kode2go/django-part2/tree/main/Lesson3.5
+
 We will be doing an overview of the generic class based view you can use.
 
 Reference from TryDjango - https://www.youtube.com/watch?v=Xeh9r0CXBmU&list=PLEsfXFp6DpzTD1BD1aWNxS2Ep06vIkaeW&index=36
