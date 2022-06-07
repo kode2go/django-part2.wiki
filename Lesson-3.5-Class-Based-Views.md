@@ -126,3 +126,84 @@ And create a new file `article_detail.html`:
 ```
 
 Now you can run the code and you can go the url like `http://127.0.0.1:8000/api/2/` to see that specific article.
+
+# Create View
+
+In `views.py` add:
+
+```python
+class ArticleCreateView(CreateView):
+	template_name = 'articles/article_create.html'
+	form_class = ArticleModelForm
+	queryset = Article.objects.all() # appname/modelname_list.html
+
+	# can overried model reverse get_abs:
+	# success_url = '/'
+
+	def form_valid(self,form):
+		print(form.cleaned_data)
+		return super().form_valid(form)
+
+	# def get_success_url(self):
+	# 	return '/'
+```
+
+Create a `forms.py` file with:
+
+```python
+from django import forms
+
+from .models import Article
+
+class ArticleModelForm(forms.ModelForm):
+	class Meta:
+		model = Article
+		fields = [
+			'title',
+			'content',
+			'active',
+		]
+```
+
+Now in `views.py` also add the import:
+
+```python
+from .forms import ArticleModelForm 
+```
+
+Go to `urls.py` and update:
+
+```python
+from django.urls import path, include
+
+from .views import (
+	ArticleListView,
+	ArticleDetailView,
+	ArticleCreateView,	
+	)
+
+
+app_name = 'articles'
+urlpatterns = [
+    path('',ArticleListView.as_view(), name='article-list'),
+    path('<int:id>/',ArticleDetailView.as_view(), name='article-detail'),
+    path('create/',ArticleCreateView.as_view(), name='article-create'),
+
+]
+```
+
+And create a new html `article_create.html`:
+
+```html
+<div>
+	
+	<form action = '.' method='POST'>{% csrf_token %}
+		{{ form.as_p }}
+		<input type='submit' value='Save' />
+	</form>
+</div>
+```
+
+
+
+
