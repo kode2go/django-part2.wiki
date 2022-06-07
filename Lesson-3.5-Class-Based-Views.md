@@ -1,4 +1,10 @@
-# Crash Course on Class Based Views (CBV) - List View
+# Crash Course on Class Based Views (CBV)
+
+We will be doing an overview of the generic class based view you can use.
+
+Reference from TryDjango - https://www.youtube.com/watch?v=Xeh9r0CXBmU&list=PLEsfXFp6DpzTD1BD1aWNxS2Ep06vIkaeW&index=36
+
+# List View
 
 In an app create a model called `Article` with the import `reverse`:
 
@@ -76,4 +82,47 @@ urlpatterns = [
 Then do `makemigrations`, `migrate` for your new model and add some articles in the `admin` dashboard.
 Then go to the url of the app to see the generated class based view.
 
-# 
+# Detail View
+
+In `views.py` add a new CBV:
+
+```python
+class ArticleDetailView(DetailView):
+	template_name = 'articles/article_detail.html'
+	# don't actually need queryset just need it for fitlering maybe
+	queryset = Article.objects.all() # appname/modelname_list.html
+
+	# instead of using pk you can use id
+	def get_object(self):
+		id_ = self.kwargs.get("id")
+		return get_object_or_404(Article, id=id_)
+```
+
+Update `urls.py` with so:
+
+```python
+from django.urls import path, include
+
+from .views import (
+	ArticleListView,
+	ArticleDetailView
+	)
+
+
+app_name = 'articles'
+urlpatterns = [
+    path('',ArticleListView.as_view(), name='article-list'),
+    path('<int:id>/',ArticleDetailView.as_view(), name='article-detail'),
+]
+```
+
+And create a new file `article_detail.html`:
+
+```html
+<div>
+	<h1>{{ object.title }}</h1>
+	<h1>{{ object.content }}</h1>
+</div>
+```
+
+Now you can run the code and you can go the url like `http://127.0.0.1:8000/api/2/` to see that specific article.
