@@ -1,5 +1,7 @@
 # Getting Setup
 
+See code repo: https://github.com/kode2go/django-part2/tree/main/Lesson3.5
+
 Reference: https://codeburst.io/create-a-django-api-in-under-20-minutes-2a082a60f6f3
 
 ```
