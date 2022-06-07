@@ -80,7 +80,7 @@ urlpatterns = [
 ```
 
 Then do `makemigrations`, `migrate` for your new model and add some articles in the `admin` dashboard.
-Then go to the url of the app to see the generated class based view.
+Then go to the url of the app to see the generated class based view like - `http://127.0.0.1:8000/api/`
 
 # Detail View
 
@@ -204,6 +204,110 @@ And create a new html `article_create.html`:
 </div>
 ```
 
+And then test with `http://127.0.0.1:8000/api/create/`
+
+# Update View
+
+Go to `views.py` and add - Note its similar to CreateView and uses the same html:
+
+```python
+class ArticleUpdateView(UpdateView):
+	template_name = 'articles/article_create.html'
+	form_class = ArticleModelForm
+	queryset = Article.objects.all() # appname/modelname_list.html
+
+	def get_object(self):
+		id_ = self.kwargs.get("id")
+		return get_object_or_404(Article, id=id_)
+
+	def form_valid(self,form):
+		print(form.cleaned_data)
+		return super().form_valid(form)
+```
+
+Then go to `urls.py` and update:
+
+```python
+from django.urls import path, include
+
+from .views import (
+	ArticleListView,
+	ArticleDetailView,
+	ArticleCreateView,	
+	ArticleUpdateView,
+	)
 
 
+app_name = 'articles'
+urlpatterns = [
+    path('',ArticleListView.as_view(), name='article-list'),
+    path('<int:id>/',ArticleDetailView.as_view(), name='article-detail'),
+    path('create/',ArticleCreateView.as_view(), name='article-create'),
+    path('<int:id>/update/',ArticleUpdateView.as_view(), name='article-update'),
 
+]
+
+```
+
+Then test with the url: `http://127.0.0.1:8000/api/2/update/`
+
+# Delete View
+
+Go to `views.py` and add:
+
+```python
+class ArticleDeleteView(DeleteView):
+	template_name = 'articles/article_delete.html'
+	# don't actually need queryset just need it for fitlering maybe
+	queryset = Article.objects.all() # appname/modelname_list.html
+
+	# not can't use get_abs_url as it will be deleted
+
+	def get_success_url(self):
+		return reverse('articles:article-list')
+
+	def get_object(self):
+		id_ = self.kwargs.get("id")
+		return get_object_or_404(Article, id=id_)
+```
+
+Go to `urls.py` and update:
+
+```python
+from django.urls import path, include
+
+from .views import (
+	ArticleListView,
+	ArticleDetailView,
+	ArticleCreateView,	
+	ArticleUpdateView,
+	ArticleDeleteView,
+
+	)
+
+
+app_name = 'articles'
+urlpatterns = [
+    path('',ArticleListView.as_view(), name='article-list'),
+    path('<int:id>/',ArticleDetailView.as_view(), name='article-detail'),
+    path('create/',ArticleCreateView.as_view(), name='article-create'),
+    path('<int:id>/update/',ArticleUpdateView.as_view(), name='article-update'),
+    path('<int:id>/delete/',ArticleDeleteView.as_view(), name='article-delete'),
+
+]
+```
+
+Then create a new new html: `article_delete`:
+
+```html
+<div>
+	
+	<form action = '.' method='POST'>{% csrf_token %}
+		<p>Do you want to delete "{{ object.title }}"?</p>
+		<input type='submit' value='Yes' />
+		<a href='../'>Cancel</a>
+	</form>
+</div>
+```
+
+And test with a url: `http://127.0.0.1:8000/api/2/delete/`
