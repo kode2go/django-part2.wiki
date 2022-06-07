@@ -42,7 +42,9 @@ In the `api` app folder add a file called `resources.py` with :
 
 ```python
 from tastypie.resources import ModelResource
-from api.models import Noteclass NoteResource(ModelResource):
+from api.models import Note
+
+class NoteResource(ModelResource):
     class Meta:
         queryset = Note.objects.all()
         resource_name = 'note'
