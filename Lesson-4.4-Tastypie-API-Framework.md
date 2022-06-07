@@ -145,7 +145,4 @@ print(res)
 
 Reference: https://github.com/kode2go/api2go/blob/main/django_api01.md
 
-# Parsing JSON Data:
-
-https://towardsdatascience.com/json-and-apis-with-python-fba329ef6ef0
 
