@@ -1,3 +1,9 @@
+This lesson has been replaced with this which is easier to use:
+
+https://github.com/kode2go/django/wiki/Lesson-2.1---Integrate-HTML-Template-into-Django
+
+You can still carry on to do this lesson if you want to use this template HTML site specifically.
+
 Now you must have seen that our site we created from lesson 2, is very basic. And we actually want something that looks like this:
 
 ![image](https://user-images.githubusercontent.com/29664888/158123425-535ecb77-7d0d-48ef-af78-57ccbf7e9d53.png)
