@@ -96,7 +96,7 @@ A Web stack is the collection of software required for Web development. At a min
 
 ***
 
-**Note, we are not covering HTML in this course so refer to these notes to give you an introduction into HTML: https://www.w3schools.com/html/ it should take about 2 hours or less to go through to understand the fundamentals. Just do the section on `HTML Tutorial`. **
+**Note, we are not covering HTML in this course so refer to these notes to give you an introduction into HTML: [Link](https://github.com/kode2go/html2go/wiki) **
 
 # Course Overview
 
